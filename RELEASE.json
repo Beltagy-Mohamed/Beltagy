@@ -7,7 +7,7 @@
   "file_count_including_this_record": 83,
   "preparation_checks": {
     "source_node_tests": {
-      "passed": 166,
+      "passed": 170,
       "failed": 0
     },
     "source_python_tests": {
@@ -41,6 +41,11 @@
     "candidate_static_dependencies": {
       "runtime_files": 68,
       "missing": 0
+    },
+    "scene_image_load_regressions": {
+      "passed": 4,
+      "failed": 0,
+      "included_in_source_node_tests": true
     }
   },
   "preserved": [
@@ -55,6 +60,7 @@
     "Phone coverage is browser emulation, not every physical device.",
     "Software rendering is a control, not hardware performance evidence.",
     "Reduced-motion, print, no-JavaScript and constrained viewports use the static story.",
+    "Scene images have a thirty-second loading budget; errors or expiry use a title-card fallback.",
     "No FPS, Core Web Vitals or long-duration reliability claim is made.",
     "This record does not itself prove a successful live deployment."
   ],
@@ -123,7 +129,7 @@
     "assets/js/theme-init.js": "a1f7cc39d0b308cfb006f42e823dcf097e0202722e36edd6f91d352000dce791",
     "assets/js/theme.js": "77001681ba0b40edc1a0ec12243d67da6913b946e9e5a762e1dc80eca0931767",
     "assets/js/timeline-math.mjs": "5cb8799e390ae231ecf449222a741433317d37aa26e1e2ed555796314e4d75e7",
-    "assets/js/timeline3d.js": "c25a8e32e389fcc2e66d9c8e9f00d9d0d15e5fac054a068a4956e45e46d8632b",
+    "assets/js/timeline3d.js": "9204612948005bbea7f403df87b9da19b104b9854b327f358f67d02699530c04",
     "assets/profile/current-provenance.md": "fd88669b77e405522c0788b621c9ad90659ed9058b52051c1faeede0905050c7",
     "assets/profile/hero-cutout.webp": "d46a93e3b4e827c8b445cef84d427fa1d3479ce798067c60ed21099fd08194eb",
     "assets/projects/clear-view-diagram.svg": "dce42c1cda3d7ef4e557c3070733f49b4e691b4950e6c210ee7238f9da6d0c09",
@@ -140,7 +146,7 @@
     "assets/vendor/three/three.core.min.js": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
     "assets/vendor/three/three.module.min.js": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
     "index.html": "1e46b427dae7635e84f0fadedec2063626b71c7cfee86c67d681a292b08d36bf",
-    "README.md": "8a9177d6d775452099faf8d90c498f615867da67313bd76c4773c2b99661774d",
+    "README.md": "286b13a35057c268523b9db0cb68d124f3d4191b7501e103a7b720798b6a4ef9",
     "sitemap.xml": "54a75e51eac513a655e2a10a7ceef76afd5d0648eb3b51fb03252a3e0c14d765"
   }
 }

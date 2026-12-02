@@ -330,7 +330,7 @@ export async function initTimeline3D({ section, canvas, chapters, onActive, onFa
         if (!result) image.removeAttribute('src');
         resolve(result);
       };
-      const timer = window.setTimeout(() => finish(null), 8000);
+      const timer = window.setTimeout(() => finish(null), 30000);
       cleanups.push(() => finish(null));
       image.onload = () => finish(image.naturalWidth && image.naturalHeight ? image : null);
       image.onerror = () => finish(null);
