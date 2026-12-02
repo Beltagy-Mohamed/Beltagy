@@ -290,7 +290,6 @@
     try {
       const renderer = await import('./timeline3d.js');
       phase = 'initialization-failed';
-      if (document.fonts) await document.fonts.ready;
       if (token !== generation) return;
       if (!canEnhance()) { restoreFallback(); return; }
       const instance = await renderer.initTimeline3D({

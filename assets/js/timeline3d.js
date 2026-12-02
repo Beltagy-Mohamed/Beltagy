@@ -317,6 +317,55 @@ export async function initTimeline3D({ section, canvas, chapters, onActive, onFa
     if (reduced.matches || print.matches) fail(reduced.matches ? 'reduced-motion' : 'print');
   }
 
+  function imageSource(chapter) {
+    const source = new URL(chapter.img, document.baseURI);
+    // Keep the full-resolution desktop composition. On phones, share the photo
+    // the browser selected for this exact fallback article, not an unrelated img.
+    if (window.innerWidth >= 768) return source.href;
+    const fallback = section.closest('[data-journey]')?.querySelector('[data-journey-fallback]');
+    const article = document.getElementById(chapter.id);
+    if (!fallback?.contains(article) || !article.hasAttribute('data-journey-chapter')) return source.href;
+    for (const image of article.querySelectorAll('.journey-photo img')) {
+      try {
+        if (new URL(image.getAttribute('src'), document.baseURI).href !== source.href || !image.currentSrc) continue;
+        const selected = new URL(image.currentSrc, document.baseURI);
+        if (selected.origin === source.origin && /^https?:$/u.test(selected.protocol) &&
+            !selected.username && !selected.password && !selected.hash && selected.search === source.search &&
+            (selected.pathname === source.pathname || selected.pathname.replace(/-\d+(?=\.[^./]+$)/u, '') === source.pathname)) return selected.href;
+      } catch { /* An unsuitable responsive candidate must not replace the validated source. */ }
+    }
+    return source.href;
+  }
+
+  function imageTexture(source) {
+    const map = texture(source.tagName === 'CANVAS' ? new THREE.CanvasTexture(source) : new THREE.Texture(source));
+    map.colorSpace = THREE.SRGBColorSpace;
+    map.needsUpdate = true;
+    map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+    return map;
+  }
+
+  async function upgradeImage(chapter, panel) {
+    try {
+      const image = await loadImage(imageSource(chapter));
+      if (!image || destroyed) return;
+      const map = imageTexture(image);
+      const {width: cardWidth, height: cardHeight} = cardDimensions(image.naturalWidth / image.naturalHeight, 5.8, 4.2);
+      const nextGeometry = geometry(roundedGeometry(cardWidth, cardHeight));
+      const previousMap = panel.image.material.map;
+      const previousGeometry = panel.image.geometry;
+      panel.image.material.map = map;
+      panel.image.geometry = nextGeometry;
+      panel.frame.geometry = nextGeometry;
+      panel.frame.scale.set((cardWidth + .1) / cardWidth, (cardHeight + .1) / cardHeight, 1);
+      textures.delete(previousMap);
+      previousMap.dispose();
+      geometries.delete(previousGeometry);
+      previousGeometry.dispose();
+      wake();
+    } catch { fail('image-update-failed'); }
+  }
+
   function loadImage(source) {
     return new Promise((resolve) => {
       const image = new Image();
@@ -442,22 +491,11 @@ export async function initTimeline3D({ section, canvas, chapters, onActive, onFa
     const family = getComputedStyle(document.body).fontFamily;
     const rtl = getComputedStyle(document.body).direction === 'rtl';
 
-    const sources = await Promise.all(chapters.map(async (chapter) => {
-      const image = chapter.img ? await loadImage(chapter.img) : null;
-      if (destroyed) return null;
-      const source = image || titleCanvas(chapter, family, rtl);
-      const map = texture(image ? new THREE.Texture(source) : new THREE.CanvasTexture(source));
-      map.colorSpace = THREE.SRGBColorSpace;
-      map.needsUpdate = true;
-      map.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-      return {map, aspect: source.width / source.height};
-    }));
-    if (destroyed) throw new Error(failure || 'timeline-destroyed');
     for (let i = 0; i < chapters.length; i++) {
-      const source = sources[i];
-      const {width: cardWidth, height: cardHeight} = cardDimensions(source.aspect, 5.8, 4.2);
+      const source = titleCanvas(chapters[i], family, rtl);
+      const {width: cardWidth, height: cardHeight} = cardDimensions(source.width / source.height, 5.8, 4.2);
       const planeGeometry = geometry(roundedGeometry(cardWidth, cardHeight));
-      const imageMaterial = material(new THREE.MeshBasicMaterial({map: source.map, transparent: true, side: THREE.DoubleSide, toneMapped: false}));
+      const imageMaterial = material(new THREE.MeshBasicMaterial({map: imageTexture(source), transparent: true, side: THREE.DoubleSide, toneMapped: false}));
       const image = new THREE.Mesh(planeGeometry, imageMaterial);
       const frameMaterial = material(new THREE.MeshBasicMaterial({color: BRAND, transparent: true, opacity: .8, side: THREE.DoubleSide, toneMapped: false}));
       const border = new THREE.Mesh(planeGeometry, frameMaterial);
@@ -531,6 +569,28 @@ export async function initTimeline3D({ section, canvas, chapters, onActive, onFa
     observer.observe(root, {attributes: true, attributeFilter: ['data-theme', 'data-theme-preference', 'class', 'dir']});
     observer.observe(overlay, {attributes: true, subtree: true, attributeFilter: ['class', 'aria-hidden', 'hidden']});
     cleanups.push(() => observer.disconnect());
+    // Font arrival can improve a title placeholder without delaying the first
+    // draw. ready and loadingdone may both complete the same loading cycle.
+    let fontTitlesCurrent = document.fonts?.status !== 'loading';
+    const refreshTitles = () => {
+      if (destroyed || fontTitlesCurrent || document.fonts?.status === 'loading') return;
+      fontTitlesCurrent = true;
+      try {
+        panels.forEach((panel, index) => {
+          const map = panel.image.material.map;
+          if (!map.isCanvasTexture) return;
+          map.image = titleCanvas(chapters[index], family, rtl);
+          map.needsUpdate = true;
+        });
+        wake();
+      } catch { fail('title-update-failed'); }
+    };
+    if (document.fonts) {
+      if (document.fonts.status === 'loading') document.fonts.ready.then(refreshTitles, refreshTitles);
+      listen(document.fonts, 'loading', () => { fontTitlesCurrent = false; });
+      listen(document.fonts, 'loadingdone', refreshTitles);
+    }
+    chapters.forEach((chapter, index) => { if (chapter.img) upgradeImage(chapter, panels[index]); });
     wake();
 
     return {

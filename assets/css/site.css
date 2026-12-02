@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Manrope';
-  src: url('../fonts/Manrope-Variable.ttf') format('truetype');
+  src: url('../fonts/Manrope-Variable.woff2') format('woff2');
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
@@ -10,7 +10,7 @@
   font-style:normal;
   font-weight:200 1000;
   font-display:swap;
-  src:url('../fonts/arabic/Cairo-Variable.ttf') format('truetype');
+  src:url('../fonts/arabic/Cairo-Variable.woff2') format('woff2');
 }
 * { box-sizing: border-box; }
 :root { --portrait-stage-max:23rem; --portrait-mobile-max:15rem; --portrait-panel-angle:-9deg; }

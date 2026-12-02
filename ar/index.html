@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#e00020">
-  <title>بلتاجي الرمحي | AI Automation Engineer في مصر</title>
-  <meta name="description" content="AI Automation Engineer (مهندس أتمتة وذكاء اصطناعي) من مصر. ببني AI Agents وأنظمة للشركات بتفتكر الشغل بدل الناس، وبكتب شعر بدوي بيحفظ ذاكرة البادية.">
+  <title>بلتاجي الرمحي | AI Automation Engineer</title>
+  <meta name="description" content="AI Automation Engineer (مهندس أتمتة وذكاء اصطناعي) من مصر. ببني AI Agents وأنظمة للشركات بتفتكر الشغل بدل الناس، وبكتب شعر بدوي بحاول من خلاله التعبير عن أفكاري وبعتبره محاولة لحفظ ذاكرة مجتمعي البدوي.">
   <link rel="canonical" href="https://beltagy-mohamed.github.io/Beltagy/ar/">
   <link rel="alternate" hreflang="en" href="https://beltagy-mohamed.github.io/Beltagy/">
   <link rel="alternate" hreflang="ar-EG" href="https://beltagy-mohamed.github.io/Beltagy/ar/">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_EG">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:title" content="بلتاجي الرمحي | AI Automation Engineer في مصر">
+  <meta property="og:title" content="بلتاجي الرمحي | AI Automation Engineer">
   <meta property="og:description" content="ببني أنظمة بتفتكر: AI Agents وautomation لشغل الشركات، وشعر بدوي بيحفظ التراث الشفاهي. بلتاجي الرمحي · القاهرة، مصر">
   <meta property="og:url" content="https://beltagy-mohamed.github.io/Beltagy/ar/">
   <meta property="og:image" content="https://beltagy-mohamed.github.io/Beltagy/assets/brand/site-social.jpg">
@@ -22,14 +22,29 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="صورة بلتاجي الرمحي واسمه، مع كلمات بالإنجليزي معناها automation بالـ AI وشعر وتراث، على بطاقة بالأحمر والألوان المحايدة.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="بلتاجي الرمحي | AI Automation Engineer في مصر">
+  <meta name="twitter:title" content="بلتاجي الرمحي | AI Automation Engineer">
   <meta name="twitter:description" content="AI Agents وautomation وأنظمة للشركات بتفتكر، ومعاها مساحة للشعر البدوي والتراث الشفاهي. أنا بلتاجي الرمحي، مقيم في القاهرة، مصر.">
   <meta name="twitter:image" content="https://beltagy-mohamed.github.io/Beltagy/assets/brand/site-social.jpg">
   <meta name="twitter:image:alt" content="صورة بلتاجي الرمحي واسمه، مع كلمات بالإنجليزي معناها automation بالـ AI وشعر وتراث، على بطاقة بالأحمر والألوان المحايدة.">
   <link rel="icon" href="../assets/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" sizes="180x180">
-  <script src="../assets/js/theme-init.js"></script>
+  <script>(() => {
+  'use strict';
+
+  const root = document.documentElement;
+  let preference = null;
+  try {
+    const saved = window.localStorage.getItem('beltagy-theme');
+    if (saved === 'light' || saved === 'dark') preference = saved;
+  } catch {
+    // Storage is optional; a first visit still follows the system theme.
+  }
+  const dark = !preference && typeof window.matchMedia === 'function'
+    && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = preference || (dark ? 'dark' : 'light');
+  root.dataset.themePreference = preference || 'system';
+})();</script>
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/site.css">
   <link rel="stylesheet" href="../assets/css/journey.css">
@@ -98,10 +113,10 @@
           <p class="eyebrow hero-introduction">أهلًا، أنا</p>
           <h1 id="hero-title">بلتاجي <span>الرمحي<span class="name-stop">.</span></span></h1>
           <p class="hero-role">ببني أنظمة بتفتكر.</p>
-          <p class="hero-description">AI Automation Engineer، وشاعر من بادية الفيوم. ببني AI Agents وأنظمة للشركات تشيل الشغل المتكرر عن الناس، وببدأ دايمًا من أصحاب المشكلة نفسهم.</p>
+          <p class="hero-description">AI Automation Engineer، وشاعر من بادية الفيوم. ببني AI Agents وأنظمة للشركات مش بس تشيل الشغل المتكرر عن الناس بحب تكون جزء من يومهم ويحسوا انها بتحل مشكله فعلا .. بحب اخد وقت كبير في التفكير في المشكلة وتحديدها بأكبر شكل ممكن.</p>
           <div class="actions">
             <a class="button button-primary" href="#projects">شوف شغلي <span class="button-icon"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></span></a>
-            <a class="button button-secondary" href="#journey">تعرّف على حكايتي <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a>
+            <a class="button button-secondary" href="#journey">اتعرّف على حكايتي <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"/></svg></a>
           </div>
           <div class="hero-links" aria-label="حساباتي المهنية"><span class="hero-links-label">تلاقيني كمان على</span>
             <a class="social-link" href="https://github.com/Beltagy-Mohamed" title="حسابي على GitHub"><svg class="icon social-icon" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg><span class="social-label"><bdi lang="en" dir="ltr">GitHub</bdi></span></a>
@@ -109,15 +124,15 @@
             <a class="social-link" href="https://www.facebook.com/profile.php?id=61588903843894" title="حسابي على فيسبوك"><svg class="icon social-icon" aria-hidden="true"><use href="../assets/icons.svg#facebook"/></svg><span class="social-label">فيسبوك</span></a>
             <a class="social-link" href="mailto:biltaji.mohamed@gmail.com" title="ابعت لي على البريد الإلكتروني"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mail"/></svg><span class="social-label">البريد الإلكتروني</span></a>
           </div>
-          <p class="availability"><span class="status-dot" aria-hidden="true"></span> القاهرة، مصر · لشغل أو حوار</p>
+          <p class="availability"><span class="status-dot" aria-hidden="true"></span> القاهرة، مصر ·</p>
         </div>
         <div class="hero-visual">
           <figure class="hero-portrait">
             <div class="portrait-stage cutout-photo">
               <div class="portrait-matrix" aria-hidden="true"></div>
-              <img class="portrait-cutout" src="../assets/profile/hero-cutout.webp" width="744" height="914" alt="بلتاجي الرمحي بقميص أبيض ونظارة طبية شفافة" fetchpriority="high" decoding="async">
+              <img class="portrait-cutout" src="../assets/profile/hero-cutout-744.webp" srcset="../assets/profile/hero-cutout-320.webp 320w, ../assets/profile/hero-cutout-480.webp 480w, ../assets/profile/hero-cutout-744.webp 744w" sizes="(max-width: 47.99rem) 12.4rem, 20.25rem" width="744" height="914" alt="بلتاجي الرمحي بقميص أبيض ونظارة طبية شفافة" fetchpriority="high" decoding="async">
             </div>
-            <figcaption><span class="portrait-label-icon" aria-hidden="true"><svg class="icon"><use href="../assets/icons.svg#nodes"/></svg></span><span><strong>automation وsoftware</strong><span>أنظمة بتفتكر، وقريبة من الناس.</span></span></figcaption>
+            <figcaption><span class="portrait-label-icon" aria-hidden="true"><svg class="icon"><use href="../assets/icons.svg#nodes"/></svg></span><span><strong>automation وsoftware</strong><span>أنظمة بتعمل المهم ، تخلينا نركز على الأهم.</span></span></figcaption>
           </figure>
         </div>
       </div>
@@ -133,17 +148,17 @@
       <div class="container about-layout">
         <div class="about-copy">
           <p class="eyebrow">عنّي</p><h2 id="about-title">أنا بلتاجي<br><span class="serif-accent">الرمحي.</span></h2>
-          <p class="lead">أنا بلتاجي محمد الرمحي، AI Automation Engineer، وخريج Computer Science &amp; AI من جامعة الفيوم، ومقيم في القاهرة، مصر. شغلي دلوقتي في الـ Agents والأنظمة اللي بتشيل الشغل المتكرر عن الناس وبتحافظ على المعلومة من الضياع.</p>
+          <p class="lead">أنا بلتاجي محمد الرمحي، AI Automation Engineer، وخريج Computer Science &amp; AI من جامعة الفيوم. شغلي دلوقتي في الـ Agents والأنظمة اللي بتشيل الشغل المتكرر عن الناس وبتحافظ على المعلومة من الضياع.</p>
           <p>بشتغل مع <span class="study-circle study-circle--sweep">فريق كوّنته</span> علشان نساعد الشركات تتحوّل رقميًا، وبنبدأ من الطريقة اللي المعلومة بتتحرك بيها بين الناس فعلًا. ومشاريعي الأقدم في Machine Learning وComputer Vision وData Analysis موجودة هنا كمان؛ منها بدأت، وبوضّح في كل مشروع سياق التعلّم وحدود النتايج.</p>
-          <p>ومع كل نظام بشتغل عليه، بيزيد فضولي للشغل اللي وراه: الناس بتاخد قرارها إزاي، وبتدير مواردها إزاي، وإيه اللي يساعد مشروع يكبر؟ من هنا جه حبي لريادة الأعمال والاقتصاد؛ بقرأ فيهم، وبسمع لناس كبار في المجالين دول، وحضرت دورات مع وزارة الاتصالات وكريتيفا في البيزنس والإدارة. بالنسبة لي، فهم الشغل مهم زي فهم الكود اللي بيخدمه.</p>
-          <p>والشعر جزء من حياتي، وليه مساحته الخاصة. بكتب شعر بدوي، وبقرأ في الأدب والفلسفة، وبيشغلني إزاي نحافظ على التراث الشفاهي ونلاقي له مكان يحترمه في العالم الرقمي.</p>
-          <p>في <bdi lang="en" dir="ltr">Enactus Fayoum</bdi>، ساعدت زمايلي في الفريق يتعلّموا أساسيات Data Analysis، وشاركت في مشروع بيئي. وبكتب كمان بالمصري عن أدوات AI وطرق الشغل بيها، مع التركيز على مراجعة النتايج وضرورة وجود حكم بشري.</p>
+          <p>ومع كل نظام بشتغل عليه، بيزيد فضولي للشغل اللي وراه: الناس بتاخد قرارها إزاي، وبتدير مواردها إزاي، وإيه اللي يساعد مشروع يكبر؟ من هنا جه حبي لريادة الأعمال والاقتصاد؛ بقرأ فيهم، وبسمع لناس كبار في المجالين دول، وحضرت دورات مع وزارة الاتصالات وكريتيفا في الـBusiness والإدارة. بالنسبة لي، فهم الشغل مهم زي فهم الكود اللي بيخدمه.</p>
+          <p>والشِعر جزء من حياتي، وليه مساحته الخاصة. بكتب شعر بدوي، وبقرأ في الأدب والفلسفة وعلم الإجتماع، وبيشغلني إزاي نحافظ على التراث وخاصة الشفاهي ونلاقي له مكان يحترمه في العالم الرقمي.</p>
+          <p>في <bdi lang="en" dir="ltr">Enactus Fayoum</bdi>، ساعدت زمايلي في الفريق يتعلّموا أساسيات Data Analysis، وشاركت في مشروع بيئي. وبكتب عن أدوات AI وطرق الشغل بيها، مع التركيز على مراجعة النتايج .</p>
           <p class="name-note">اسمي بيتكتب <bdi lang="ar">بلتاجي الرمحي</bdi>، وكمان <bdi lang="ar">بلتاجى الرمحى</bdi>.</p>
           <div class="identity-routes"><a class="text-link" href="#projects">Software وData <span aria-hidden="true">↗</span></a><a class="text-link" href="https://beltagy-mohamed.github.io/Beltagy-poetry-website/"><span class="study-circle">الشعر وذاكرة البادية</span> <span aria-hidden="true">↗</span></a></div>
           <a class="text-link" href="https://www.linkedin.com/in/beltagy-/recent-activity/all/">اقرأ كتاباتي على <bdi lang="en" dir="ltr">LinkedIn</bdi> <span aria-hidden="true">↗</span></a>
-          <details class="approach-details"><summary>بفكّر في المشكلة إزاي</summary>
+          <details class="approach-details"><summary>بفكّر في المشكلة إزاي ؟</summary>
             <div class="approach-explorer" data-approach-explorer data-mode="vision">
-              <div class="approach-heading"><span class="eyebrow">بحدّد المشكلة إزاي</span><span class="approach-index" aria-hidden="true">المُدخلات ← الهدف</span></div>
+              <div class="approach-heading"><span class="eyebrow">بحدّد المشكلة إزاي</span><span class="approach-index" aria-hidden="true">المُدخلات ← تحليلها ← تقييم النتيجة</span></div>
               <div class="approach-controls" data-approach-controls role="group" aria-label="استكشف طريقة التفكير" hidden><button type="button" data-approach-mode="vision" aria-pressed="true">Computer Vision</button><button type="button" data-approach-mode="models" aria-pressed="false">Models</button><button type="button" data-approach-mode="data" aria-pressed="false">Data</button></div>
               <p class="approach-status" data-approach-status role="status" aria-live="polite" aria-atomic="true">صورة ← model ← مراجعة بشرية</p>
               <p class="approach-note" data-approach-note>دي مسارات توضيحية للفكرة، مش تشغيل فعلي لـ model.</p>
@@ -161,7 +176,7 @@
           <p class="t3d-loading" data-t3d-loading>بنجهّز الرحلة…</p>
           <div class="t3d-cards" data-t3d-cards>
             <article id="3d-chapter-study" class="t3d-card" data-card="0" aria-hidden="true" inert aria-labelledby="3d-chapter-study-title" tabindex="-1">
-            <p class="eyebrow"><bdi lang="en" dir="ltr">2021–2025</bdi> · جامعة الفيوم</p><h3 id="3d-chapter-study-title">بدأت بعلوم الحاسب،<br>واتعلّمت أختار الأداة.</h3>
+            <p class="eyebrow"><bdi lang="en" dir="ltr">2021–2025</bdi> · جامعة الفيوم</p><h3 id="3d-chapter-study-title">من الولادة <br></h3>
             <p>في آخر ابتدائي جبت المركز الأول على الصف، وفي السنة دي بالذات ما اتسلّمتش جوايز. زعلت جدًا، وإحساسي ساعتها لسه فاكره. وبعدها أبويا جابلي كمبيوتر، وحسّيت إني أكتر واحد محظوظ في الدنيا. قعدت قدامه ساعات طويلة، وكنت بلعب طبعًا. بس أمي كانت مدرّسة حاسب، فاتعلّمت من غير ما أحس يعني إيه <bdi lang="en" dir="ltr">Python</bdi> والتعلّم الآلي وتحليل البيانات فتحوا لي أكتر من طريقة أفهم بيها المشكلة وأجرّب حلها.</p><p>وفي الإعدادي كان مدرّس الرياضيات هو السبب إني حبّيت الرياضيات أكتر، ودخلت علمي رياضة. وفي الثانوي كنا أول دفعة تستلم تابلت المنظومة الجديدة، وكنت أنا اللي بجرّب أفتحه وأشوف إمكانياته، علشان ننزل عليه فيديوهات وألعاب. كنت بحب أقلّب وأجرّب وأغلط كتير، وساعات الغلط كان بيجيب مصيبة، بس كل مصيبة كانت بتعلّمني حاجة جديدة. ولما جت الجامعة كانت قدامي هندسة إلكترونية في المنوفية، واخترت Computer Science &amp; AI. بإرادتي.</p><a class="text-link" href="#skills">شوف أول حاجة بنيتها <span aria-hidden="true">↗</span></a>
           </article>
             <article id="3d-chapter-training" class="t3d-card" data-card="1" aria-hidden="true" inert aria-labelledby="3d-chapter-training-title" tabindex="-1">
@@ -340,7 +355,7 @@
     </section>
 
     <section id="certifications" class="section container" aria-labelledby="certifications-title">
-      <div class="section-heading"><div><p class="eyebrow">لسه بتعلّم</p><h2 id="certifications-title">تعلّم، ومعاه <span class="serif-accent">ما يوثّقه.</span></h2></div><p>عيّنة من الدورات والبرامج اللي أتمّيتها. تقدر تفتح أي شهادة وتشوف المستند الأصلي بلغته الأصلية.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">لسه بتعلّم</p><h2 id="certifications-title"> بعض <span class="serif-accent"> الشهادات.</span></h2></div><p>عيّنة من الدورات والبرامج اللي أتمّيتها. تقدر تفتح أي شهادة وتشوف المستند الأصلي بلغته الأصلية.</p></div>
       <div class="certificate-grid">
         <a class="certificate" href="../assets/certificates/aws.jpg"><div class="certificate-preview"><img src="../assets/certificates/previews/depi.webp" width="480" height="320" loading="lazy" decoding="async" alt="شهادة إتمام مسار AWS Machine Learning Engineer من مبادرة روّاد مصر الرقمية"></div><div class="certificate-copy"><p class="mono"><bdi lang="en" dir="ltr">DEPI / MCIT</bdi></p><h3>مسار Machine Learning Engineer على <bdi lang="en" dir="ltr">AWS</bdi></h3><p>إتمام برنامج · <bdi lang="en" dir="ltr">2025</bdi> <span aria-hidden="true">↗</span></p></div></a>
         <a class="certificate" href="../assets/certificates/nti-da.jpg"><div class="certificate-preview"><img src="../assets/certificates/previews/nti.webp" width="480" height="320" loading="lazy" decoding="async" alt="شهادة تدريب من المعهد القومي للاتصالات في Data Analysis ومهارات العمل الحر"></div><div class="certificate-copy"><p class="mono">المعهد القومي للاتصالات</p><h3>تدريب Data Analysis</h3><p>إتمام تدريب · <bdi lang="en" dir="ltr">2024</bdi> <span aria-hidden="true">↗</span></p></div></a>
@@ -367,11 +382,11 @@
     </section>
 
     <section id="recommendations" class="recommendation section-bordered" aria-labelledby="recommendation-title">
-      <div class="container quote-layout"><div class="quote-intro"><span class="instructor-badge" aria-hidden="true"><svg class="icon"><use href="../assets/icons.svg#code"/></svg><bdi lang="en" dir="ltr">NTI</bdi></span><p class="eyebrow">رأي مدرّبتي في NTI</p><h2 id="recommendation-title" class="visually-hidden">توصية</h2></div><figure><blockquote>«الـ dashboards اللي عملها بإبداع، ده غير أسلوبه المحترم، خلّوا تجربتي معاه كمرشدة تجربة كويسة جدًا.»</blockquote><figcaption class="quote-attribution"><div><strong><bdi lang="en" dir="ltr">Menna Tarek</bdi></strong><span>محاضِرة في <bdi lang="en" dir="ltr">NTI</bdi> · Data Analyst</span></div><div><span>ترجمة لتوصية مدرّبتي المكتوبة بالإنجليزية</span><time datetime="2024-10-06"><bdi lang="en" dir="ltr">6</bdi> أكتوبر <bdi lang="en" dir="ltr">2024</bdi></time></div></figcaption></figure></div>
+      <div class="container quote-layout"><div class="quote-intro"><span class="instructor-badge" aria-hidden="true"><svg class="icon"><use href="../assets/icons.svg#code"/></svg><bdi lang="en" dir="ltr">NTI</bdi></span><p class="eyebrow">رأي ال instructor في NTI</p><h2 id="recommendation-title" class="visually-hidden">توصية</h2></div><figure><blockquote>«الـ dashboards اللي عملها بإبداع، ده غير أسلوبه المحترم، خلّوا تجربتي معاه كمدربة تجربة مميزة جدًا.»</blockquote><figcaption class="quote-attribution"><div><strong><bdi lang="en" dir="ltr">Menna Tarek</bdi></strong><span>محاضِرة في <bdi lang="en" dir="ltr">NTI</bdi> · Data Analyst</span></div><div><span>ترجمة لتوصية مدرّبتي على LinkedIn </span><time datetime="2024-10-06"><bdi lang="en" dir="ltr">6</bdi> أكتوبر <bdi lang="en" dir="ltr">2024</bdi></time></div></figcaption></figure></div>
     </section>
 
     <section id="contact" class="section container contact-section" aria-labelledby="contact-title">
-      <div class="section-heading"><div><p class="eyebrow">عندك فكرة؟</p><h2 id="contact-title">خلّينا نحوّلها<br><span class="serif-accent">لحاجة مفيدة.</span></h2></div><p>شغل بيتكرر وبياكل وقت فريقك، أو نظام المفروض يفتكر، أو سؤال في الـ data، أو كلام عن الشعر والتراث؛ احكي لي إيه اللي جابك هنا.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">عندك فكرة؟</p><h2 id="contact-title">خلّينا نحوّلها<br><span class="serif-accent">لحاجة مفيدة.</span></h2></div><p>شغل بيتكرر وبياكل وقت فريقك، أو نظام المفروض يفتكر، أو سؤال في الـ data، أو كلام عن الشعر والتراث؛ احكي لي اي اللي اساعدك بيه.</p></div>
       <div class="contact-grid">
         <article class="contact-card contact-primary"><p class="mono">لفِرَق التوظيف</p><h3>بتدوّروا على زميل<br>ينضم لفريقكم؟</h3><p>خلّينا نتكلم عن فرص في الـ automation والـ AI والـ software والـ data. ابعتوا لي تفاصيل الدور والمشكلة اللي الفريق بيشتغل عليها، ونشوف نقدر نشتغل سوا إزاي.</p><a class="button button-primary" href="mailto:biltaji.mohamed@gmail.com?subject=Role%20opportunity%20for%20Beltagy">نتكلم عن فرصة شغل <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a></article>
         <article class="contact-card"><p class="mono">للتعاون في المشاريع</p><h3>حاجة محتاجة تتبني،<br>أو تبقى أوضح؟</h3><p>احكي لي عن الهدف، وخطوات الشغل، والمساعدة اللي محتاجها: AI Agent، أو automation، أو نظام للشركة، أو dashboard. نبدأ بنطاق واقعي، من غير وعود كبيرة.</p><a class="button button-secondary" href="mailto:biltaji.mohamed@gmail.com?subject=Project%20inquiry%20for%20Beltagy">نتكلم عن مشروعك <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow-up-right"></use></svg></a></article>
@@ -380,6 +395,6 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><p>© <span data-current-year><bdi lang="en" dir="ltr">2026</bdi></span> بلتاجي الرمحي</p><p>تفكير واضح. شغل مفيد. ولسه بتعلّم.</p><nav aria-label="روابط إضافية"><a class="social-link" href="https://github.com/Beltagy-Mohamed" title="حسابي على GitHub"><svg class="icon social-icon" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg><span class="social-label"><bdi lang="en" dir="ltr">GitHub</bdi></span></a><a class="social-link" href="https://twitter.com/Biltaji_mohamed" title="حسابي على إكس"><svg class="icon social-icon" aria-hidden="true"><use href="../assets/icons.svg#x"/></svg><span class="social-label"><bdi lang="en" dir="ltr">X</bdi></span></a><a class="social-link" href="https://wa.me/201096383395" title="كلّمني على واتساب"><svg class="icon social-icon" aria-hidden="true"><use href="../assets/icons.svg#whatsapp"/></svg><span class="social-label"><bdi lang="en" dir="ltr">WhatsApp</bdi></span></a><a href="#home">ارجع لفوق ↑</a></nav></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><p>© <span data-current-year><bdi lang="en" dir="ltr">2026</bdi></span> بلتاجي الرمحي</p><p> ولسه بتعلّم.</p><nav aria-label="روابط إضافية"><a class="social-link" href="https://github.com/Beltagy-Mohamed" title="حسابي على GitHub"><svg class="icon social-icon" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg><span class="social-label"><bdi lang="en" dir="ltr">GitHub</bdi></span></a><a class="social-link" href="https://twitter.com/Biltaji_mohamed" title="حسابي على إكس"><svg class="icon social-icon" aria-hidden="true"><use href="../assets/icons.svg#x"/></svg><span class="social-label"><bdi lang="en" dir="ltr">X</bdi></span></a><a class="social-link" href="https://wa.me/201096383395" title="كلّمني على واتساب"><svg class="icon social-icon" aria-hidden="true"><use href="../assets/icons.svg#whatsapp"/></svg><span class="social-label"><bdi lang="en" dir="ltr">WhatsApp</bdi></span></a><a href="#home">ارجع لفوق ↑</a></nav></div></footer>
 </body>
 </html>
