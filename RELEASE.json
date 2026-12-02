@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "prepared_on": "2026-12-02",
+  "purpose": "Minimal bilingual GitHub Pages release; preparation verification only.",
+  "repository": "https://github.com/Beltagy-Mohamed/Beltagy",
+  "branch": "main",
+  "file_count_including_this_record": 83,
+  "preparation_checks": {
+    "source_node_tests": {
+      "passed": 166,
+      "failed": 0
+    },
+    "source_python_tests": {
+      "passed": 53,
+      "failed": 0
+    },
+    "source_browser_checks": {
+      "passed": 76,
+      "failed": 0
+    },
+    "candidate_runtime_default": {
+      "passed": 76,
+      "failed": 0
+    },
+    "candidate_runtime_software_control": {
+      "passed": 86,
+      "failed": 0
+    },
+    "candidate_emphasis_and_enlarged_text": {
+      "passed": 24,
+      "failed": 0
+    },
+    "candidate_photo_fallback_cases": {
+      "passed": 12,
+      "failed": 0
+    },
+    "candidate_typography_cases": {
+      "passed": 12,
+      "errors": 0
+    },
+    "candidate_static_dependencies": {
+      "runtime_files": 68,
+      "missing": 0
+    }
+  },
+  "preserved": [
+    "Arabic and English pages",
+    "Five journey chapters and real photographs",
+    "Thirteen responsive journey image files",
+    "Sixteen certificate destinations",
+    "Native Three.js camera motion and readable static alternatives",
+    "Local fonts and third-party license/provenance notices"
+  ],
+  "limits": [
+    "Phone coverage is browser emulation, not every physical device.",
+    "Software rendering is a control, not hardware performance evidence.",
+    "Reduced-motion, print, no-JavaScript and constrained viewports use the static story.",
+    "No FPS, Core Web Vitals or long-duration reliability claim is made.",
+    "This record does not itself prove a successful live deployment."
+  ],
+  "sha256_scope": "Every retained file except RELEASE.json; self-exclusion avoids a circular hash.",
+  "sha256": {
+    ".gitignore": "eb72c23cb8dd8329e1258c5e6d103ae5ee25f9a7e7c60a1662e5483d46ab634b",
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ar/index.html": "f636c665c794adc15d676ad7a7e777ac0f122fbc03f91dada65e95b02ed2d1b8",
+    "assets/apple-touch-icon.png": "fb3e813ef33f187d4c89e4d90b71a802fb0c8005637a03468d0aeb73bbcde8ac",
+    "assets/brand/profile-square-800.jpg": "4c886d374603e0cda0b375bc99660a6580877c8f6adb59fff6d252c9183f0df5",
+    "assets/brand/provenance.json": "785afd21cc47f63e1407ea52c9c95e3ec6ebbc6c7e58dca1fabc6592c98ef819",
+    "assets/brand/site-social.jpg": "1c47d6c9e7543a4c8cc66390bda4b538fc08f2c7a3fae5c2bf4f113eb42f7788",
+    "assets/certificates/arch.jpg": "40537986f9e625a8cffd44124e1a6c5f46e4af828cd5946c79ace3e0071f31ac",
+    "assets/certificates/aws.jpg": "be6f8fd6f715abdbc4552b39d1ee411f41dd8a7fc7e93d7a6b78ece58a16b3c7",
+    "assets/certificates/Data Analysis Excel.jpg": "5d1ede6b873001e3d22693c2107b2edd88a0e346285510623909db12ec91cd21",
+    "assets/certificates/Data Analysis Eyouth.jpg": "8e81bb5d65d5d5fb62120c0006bfd9348fb68b8fb999fccec1a7d1a560eb4318",
+    "assets/certificates/Data Awareness.jpg": "39c9f758d1c24ee35ee55ab3ee1ac96012aaa5ca940fad1f09c62c2d55cbc601",
+    "assets/certificates/database_mahara.jpg": "ec965ac49e077f8878f1905bba294930bab01bf5aff365abec3934d9b4c4c9b7",
+    "assets/certificates/FAI_DAT9_S1_12505.jpg": "4be32c3333e30014dcbe6b6b49b383ade097ea261af89d479769aa90fdf894a7",
+    "assets/certificates/huawei.jpg": "0985fe4ec46ed3b901f901e0f2b61b2022479b6130b547e213547a7802e34f63",
+    "assets/certificates/mckinsey.jpg": "70b64608bfa5bbfcc6e2c33e00ec71a948311785b1fd23b0d442d8dc2a339c80",
+    "assets/certificates/mlpip.jpg": "2d5b2653dac3392b1614077940e303212a86e0491569fab176c1df8f36ff49da",
+    "assets/certificates/nti-da.jpg": "6741d582cdd130c20610b3c27b4598a0f7c7f0a7f90a21992d841820c80a8653",
+    "assets/certificates/previews/big-data.webp": "b137dd4ab9800cc2e2496cf9b241059e3f969686e1eaf9cf390cf9253bfe5aba",
+    "assets/certificates/previews/depi.webp": "728f55342cc72ccc7723c5ed79e1c4e8933b23eab05b873583f4cdadfe34f4bf",
+    "assets/certificates/previews/nti.webp": "a17d261cc776464961bdbcc8cd250eb73d516b2b78d4d7839f51ebeb03d7a406",
+    "assets/certificates/previews/power-bi.webp": "f59b2844779beae2d28e6f78a4be0a55c3ce3716f3c106634270eca2f0ea747b",
+    "assets/certificates/qafza.jpg": "621ae6d331e658aa9a145debbbe8fdae165b905cdaf78052df61a8d075a8c976",
+    "assets/certificates/Sprints .jpg": "1134b747ef0a2adad2abc5bf4a4836c43e11086a7b00168c7c61284f769c2697",
+    "assets/certificates/sql.jpg": "b4b7ed3462ffe3d84989741f43640aa27b1db97aa2b6e1217126bba22cb84904",
+    "assets/certificates/supervised.jpg": "7f05db0b6118012e9b493810362a463be0544bd81733145f5d7356796bf39f54",
+    "assets/certificates/udacity.jpg": "669ecff0068b16b01d41db94bfc0addcaa34a73e7757111e559a749ef87101d2",
+    "assets/css/journey.css": "d0a91bae74a00ffe62f4e5cc98dfd682a342bec563d7eb9d937e814ddc253b95",
+    "assets/css/site.css": "e8f8498421c87f07cd97dfe1ca42846176f5d9940cb190fdad5f7db5e886b573",
+    "assets/css/theme.css": "62c863cb8f92b5361cf30b2d4210ab8d046d6ebd234f1040987e57cc40a166eb",
+    "assets/css/tokens.css": "2beac881acbc4f9787cce30ca931e7c6ef6b52a33d94f169deca97d1b795d462",
+    "assets/experience/enactus-fayoum.webp": "31b8a9dd0e838f8be1390b0787352bac4cd6f483951a25820da2ad71174ea381",
+    "assets/experience/nti-huawei.webp": "2121aa25b595885d1484553f62ccfb4794aafb8d7246433e949dfbd0ca8f971d",
+    "assets/favicon-96.png": "7003216c55c44440f0a6847f7e63c51721657d892e8bd681230f470aeecf4870",
+    "assets/favicon.svg": "8a374653e2775345f5a04e5f5cbfd50f86ecd2cf2e0b0ae0f6608835761a5274",
+    "assets/fonts/arabic/Cairo-Variable.ttf": "667c987182391c91f4e57a2f455b1794fb5e3ee6ca4ef3383e86bb690fa9c964",
+    "assets/fonts/arabic/OFL.txt": "a4554e1799d42e1405924b61eb0e0722ae1623b1f1f07f995348f96c496362a9",
+    "assets/fonts/arabic/README.md": "dd4f82d7279b8c7e7fe0cc65d7207ec2aedad1e77dbd00bf5cc9a2d4e5f53a66",
+    "assets/fonts/FONTLOG.txt": "b6b54bcc1dbd1b18d5afd087ec0b578097644b1c9ec3e0a642d4df7808f449c2",
+    "assets/fonts/Manrope-Variable.ttf": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+    "assets/fonts/OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+    "assets/fonts/README.md": "d6a08eb26b5d141638a09c82145f65a88bfb277c49829dec84687b06fdfd8832",
+    "assets/icons.svg": "33a38aad9bc404bc3153751943370232c5f1e70f208213eba8b24537e01541c2",
+    "assets/journey/graduation-team-320.webp": "96d75fc687e2e979a2a968d068faded38920c224f454a40c6ceee107c7c3bc43",
+    "assets/journey/graduation-team-640.webp": "a6eae64941f97d12377a57cbf5bbbf82a51580a37957e2b9888e408ca1e82d4e",
+    "assets/journey/graduation-team.webp": "08468a31a19053c41a0cb9f89f3e6b18182eec15e2404fb916c593669ff7d5e6",
+    "assets/journey/poetry-podium-320.webp": "243818519ee0a12afc248390bc0be18738f7f0d9475fe9869d64651026696671",
+    "assets/journey/poetry-podium.webp": "8f4ce234cbefaf37b3bfecfdb18678f511befa486ed766671c3bad47cc83a440",
+    "assets/journey/study-reading-320.webp": "8f895046feaffe8e160ba5530c60144ef604c590b3a14a46cdafd5c0044ec062",
+    "assets/journey/study-reading-640.webp": "d3455e81550c94b31d07de1fed88b1f7e0027ff2024ccf9f328189f0fa21d47e",
+    "assets/journey/study-reading.webp": "e7bf2ea27bc6c1e31ba2250f298020719059913a27335bac97d2d0e68b3c7672",
+    "assets/journey/technical-presentation-320.webp": "26baaba6776c27e0b9d518166a4d0a5622ab894a56c560736c9e081c47e37a09",
+    "assets/journey/technical-presentation.webp": "6ac531640eb3fca4ec38c760b483654f8f945df9dbc25cef03ead065eec257f9",
+    "assets/journey/training-nti-320.webp": "00735d24e744f821b508414ab64d7dada8c395fc46f30a95fa46183636d02d95",
+    "assets/journey/training-nti-640.webp": "e2d0c3cd84b2fd571878e58688d53041d49f00a15987c5beb9854e15a7fada9c",
+    "assets/journey/training-nti.webp": "d14484092db0dc596615e462d413934b156c6d78c6dd74440c5471654f697c03",
+    "assets/js/journey.js": "185ce4e82ba3488365ebb83aaad748f646b617cfdbca8401332e0115c2662502",
+    "assets/js/motion.js": "3e62ed5d342cab5b16d5e198701e3370b06d7e313f2c0702f9fa8fadf509d3b9",
+    "assets/js/reading-progress.js": "0d895a14941a6b2d849882830f2b78ddda73c414104484bd8a214cd4707d2bb0",
+    "assets/js/site.js": "e0f267f6e6c7b3dda792e1880f369995416d8ebc1d5904533f2ab49ee45bed91",
+    "assets/js/theme-init.js": "a1f7cc39d0b308cfb006f42e823dcf097e0202722e36edd6f91d352000dce791",
+    "assets/js/theme.js": "77001681ba0b40edc1a0ec12243d67da6913b946e9e5a762e1dc80eca0931767",
+    "assets/js/timeline-math.mjs": "5cb8799e390ae231ecf449222a741433317d37aa26e1e2ed555796314e4d75e7",
+    "assets/js/timeline3d.js": "c25a8e32e389fcc2e66d9c8e9f00d9d0d15e5fac054a068a4956e45e46d8632b",
+    "assets/profile/current-provenance.md": "fd88669b77e405522c0788b621c9ad90659ed9058b52051c1faeede0905050c7",
+    "assets/profile/hero-cutout.webp": "d46a93e3b4e827c8b445cef84d427fa1d3479ce798067c60ed21099fd08194eb",
+    "assets/projects/clear-view-diagram.svg": "dce42c1cda3d7ef4e557c3070733f49b4e691b4950e6c210ee7238f9da6d0c09",
+    "assets/projects/clear-view.svg": "4461aac19d45642eff4daa35cdba8937f7fc42d452adc8b3505f9da216e30c50",
+    "assets/projects/ranking-diagram.svg": "0ec7e9754b7da71f6bc94643d7bd7e9172930509d1678a7c816344a47baaedf8",
+    "assets/projects/ranking.svg": "a6ccdd4c7c2d7b544d77badac985b05ebe1c29e0fe478643828ad53c2511a09a",
+    "assets/projects/sales.webp": "111757f013d40766382c3278da54803da6e14f9567021413b79d5c3c562b764b",
+    "assets/projects/startup.webp": "2dfeaaab314f44bc2b03f1783d17563d37b4f4cef7e5741ed4c67caa90c6ff22",
+    "assets/projects/titanic-diagram.svg": "b4d5408d1f25954e51829dfc1fb4e7c6fa1ce55fd566dd0a3a7f01c7c994a8ae",
+    "assets/projects/titanic.svg": "387f0ad11122d25c56726fa356c88fd9ad75c7e392045312d8a021151268edfd",
+    "assets/ui-media-provenance.json": "fb6e25a96b56c4615d08e579149ea4d3eb93c11d1f84c1b23ddf0ca272decc28",
+    "assets/vendor/three/LICENSE": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+    "assets/vendor/three/PROVENANCE.md": "3ca36538e3fd500460fb11a06ac550c9cb397efd27add0de2ddc040fac03d41c",
+    "assets/vendor/three/three.core.min.js": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
+    "assets/vendor/three/three.module.min.js": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
+    "index.html": "1e46b427dae7635e84f0fadedec2063626b71c7cfee86c67d681a292b08d36bf",
+    "README.md": "8a9177d6d775452099faf8d90c498f615867da67313bd76c4773c2b99661774d",
+    "sitemap.xml": "54a75e51eac513a655e2a10a7ceef76afd5d0648eb3b51fb03252a3e0c14d765"
+  }
+}

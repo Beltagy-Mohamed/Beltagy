@@ -1,4 +1,13 @@
-graphify-out/
+# Local-only files; never publish credentials, caches or recovery output.
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.sqlite*
 __pycache__/
-.scratch/
-*.py[cod]
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

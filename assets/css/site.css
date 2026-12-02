@@ -67,7 +67,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .availability { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-2) var(--space-4); border: var(--border) solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text); font-size: var(--text-xs); font-weight: var(--weight-medium); margin-block-end: var(--space-6); }
 .status-dot { inline-size: var(--dot); block-size: var(--dot); background: var(--color-accent); border-radius: 50%; }
 .hero-introduction { margin-block-end: var(--space-3); color: var(--color-text); }
-.hero h1 { font-size:clamp(2.5rem,4vw,3.5rem); line-height:1.15; font-weight:var(--weight-semibold); letter-spacing:var(--tracking-tight); }
+.hero h1 { font-size:clamp(2.5rem,4vw,3.5rem); line-height:1.15; font-weight:var(--weight-semibold); letter-spacing:var(--tracking-tight); text-wrap:balance; }
 .hero h1 > span { color: var(--color-accent); font-family:inherit; font-style:normal; font-weight:inherit; letter-spacing:inherit; }
 .name-stop { color: var(--color-name-stop); }
 .hero-role { font-size:var(--text-2xl); letter-spacing:-.025em; font-weight:400; margin-block:var(--space-3) var(--space-5); }
@@ -218,7 +218,7 @@ summary { min-block-size: var(--target); padding-block: var(--space-3); cursor: 
 .current-work-card > p:not(.eyebrow) { color:var(--color-muted); margin-block-end:var(--space-5); }
 .foundation-heading { padding-block-start:var(--space-8); margin-block-end:var(--space-6); border-block-start:var(--border) solid var(--color-border); }
 .foundation-heading .eyebrow { margin-block-end:var(--space-3); }
-.foundation-heading p:last-child { color:var(--color-muted); margin-block-start:var(--space-3); font-size:var(--text-sm); }
+.foundation-heading p:last-child { color:var(--color-muted); margin-block-start:var(--space-3); font-size:var(--text-sm); max-inline-size:var(--measure); }
 .about-visual { position:relative; aspect-ratio:1.6; margin-block-start:var(--space-10); border:var(--border) solid var(--color-border); border-radius:var(--radius-md); background:var(--color-inverse); overflow:clip; color:var(--color-inverse-text); }
 .about-orbit { position:absolute; inset:0; inline-size:100%; block-size:100%; fill:none; stroke:var(--color-frame); stroke-width:1.5; }
 .about-orbit circle { fill:var(--color-decoration); stroke:none; }

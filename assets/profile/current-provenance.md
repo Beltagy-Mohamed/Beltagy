@@ -2,16 +2,9 @@
 
 The owner supplied both genuine local photos. Both were visually inspected. The naturally lit white-shirt portrait is used for all three derivatives; the navy-blazer photo is unused.
 
-## Reproduce locally
+## Historical processing record
 
-Requires existing Pillow; no network, model downloads, automatic installation or photo uploads. Run from the project root:
-
-```powershell
-python scripts/prepare_current_portrait.py --write --white-source "G:/Pictures/BAS/image.png" --blazer-source "G:/Pictures/BAS/image (1).png"
-python scripts/prepare_current_portrait.py --check
-```
-
-`--write` checks pinned input hashes/dimensions before processing, and source hashes afterward. `--check` uses only this manifest and repository files; neither G: nor the original photos is required. Original profile/social/font files are never written and their pinned hashes are checked in both modes.
+This is the source ancestry record for retained brand imagery, not a list of required website files. The original private inputs, inactive portrait exports and preparation scripts are deliberately not distributed in the minimal release. The JSON below records the earlier generation unchanged; historical output paths and preserved-file hashes may refer to omitted files. Do not interpret them as broken runtime dependencies.
 
 ## Truthfulness and limits
 
