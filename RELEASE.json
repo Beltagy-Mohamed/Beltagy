@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "prepared_on": "2026-12-02",
-  "purpose": "Minimal bilingual GitHub Pages release; preparation verification only.",
+  "purpose": "Minimal bilingual GitHub Pages release with retained static integrity checks; preparation_checks are historical.",
   "repository": "https://github.com/Beltagy-Mohamed/Beltagy",
   "branch": "main",
-  "file_count_including_this_record": 83,
+  "file_count_including_this_record": 84,
   "preparation_checks": {
     "source_node_tests": {
       "passed": 170,
@@ -146,7 +146,8 @@
     "assets/vendor/three/three.core.min.js": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
     "assets/vendor/three/three.module.min.js": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
     "index.html": "1e46b427dae7635e84f0fadedec2063626b71c7cfee86c67d681a292b08d36bf",
-    "README.md": "286b13a35057c268523b9db0cb68d124f3d4191b7501e103a7b720798b6a4ef9",
-    "sitemap.xml": "54a75e51eac513a655e2a10a7ceef76afd5d0648eb3b51fb03252a3e0c14d765"
+    "README.md": "aa9ee8b44794ce90c8a1d7c87c70aad757dcbd9a0672d5d1ab171b7978b733d5",
+    "sitemap.xml": "54a75e51eac513a655e2a10a7ceef76afd5d0648eb3b51fb03252a3e0c14d765",
+    "tests/test_site_integrity.py": "0e9c00905a818866d0f6c7d1a840de09e4afbb992217856d93779d01e2589a35"
   }
 }
