@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "sources": {
+    "white": {
+      "input": "G:/Pictures/BAS/image.png",
+      "size": [
+        1264,
+        1632
+      ],
+      "mode": "RGB",
+      "sha256": "af5b65263879571c659ce4fbe5dfd56cf92892f0d53dfbc196209e5a6f641ba4",
+      "bytes": 2221885,
+      "association": "Current white-shirt hero portrait"
+    },
+    "enactus": {
+      "input": "attachments/3.png",
+      "size": [
+        1280,
+        831
+      ],
+      "mode": "RGB",
+      "sha256": "cf4e3f90621d3f079440da90e545d9aa2d0bf8913fd37c3c735f0cb1b16c5ce4",
+      "bytes": 1555884,
+      "association": "Enactus Fayoum"
+    },
+    "nti": {
+      "input": "attachments/4.jpeg",
+      "size": [
+        2000,
+        1500
+      ],
+      "mode": "RGB",
+      "sha256": "e116421ef94c0b0da3f607bdf45b3d9604c960e9004af012cd9a92e25163aa56",
+      "bytes": 555342,
+      "association": "NTI–Huawei"
+    }
+  },
+  "pipeline": {
+    "hero": "Pinned original RGB + unmodified saved current-matte alpha; full source width and lower shirt to original bottom edge; one aspect-preserving Lanczos resize to 744x914 (height rounded); lossless RGBA WebP, method 6, exact transparent RGB. No neutral composite or new mask filters.",
+    "hero_crop_xyxy": [
+      0,
+      80,
+      1264,
+      1632
+    ],
+    "hero_size_px": [
+      744,
+      914
+    ],
+    "hero_max_bytes": 400000,
+    "hero_decoded_sha256": "077febcfc807a499916c97e1a01de8a008ebad6f74955a00f1729df443f7232a",
+    "matte": "assets/profile/current-matte.png",
+    "experience": "Full frame, no crop; Enactus unchanged dimensions; NTI–Huawei Lanczos downsample to 1200x900; WebP quality 82, method 6; metadata omitted.",
+    "favicon": "Existing 48x48 open-book/person paths, strokes and head preserved on a #f7f7f8 rounded square tile; Pillow 4x antialiased PNG rasterization of the same coordinates.",
+    "limits": "Owner-supplied associations only, not identity verification of any depicted person. No DEPI, online-course, Banque Misr or life-chapter imagery. Portrait retains original cool cast and source-cropped shoulder; saved matte may omit isolated flyaway hairs and retains its existing mask-only edge choke/feather. No face/anatomy/color retouching, relighting, generation or reconstruction."
+  },
+  "pillow": "12.1.1",
+  "libwebp": "1.6.0",
+  "preserved_sha256": {
+    "assets/profile/current-about.webp": "138f7619c06619288792e7d0c0bb0662b7ce49e648f6e297db5b21b72f44ec39",
+    "assets/profile/current-matte.png": "7f1a14a64a593891eb1d1196ad5f36969dcdd78ab76b7cee8c2e9b36b848c3a9",
+    "assets/profile/current-portrait.webp": "a665e25996bd65497e4be710f7f08395a9375f391fd6ecd61c2be4ec8ae21f34",
+    "assets/profile/current-provenance.md": "84b52963346964a280615db59fb1930d896febffc3cc6cd389f141ce1477c8cc",
+    "assets/profile/current-social.jpg": "bcbb8355c2299e8ff60e521d08fcdb8980f8db646261150eb2f62ef8ee1e3467",
+    "assets/profile/portrait-2024-provenance.md": "46feacca76ae83c5d473c5bfe71865261de0e3e2541c113818d236e22339c5c6",
+    "assets/profile/portrait-2024-social.jpg": "1f24925564b1bf00d973402d9110035c0495391e4e66e9d01b24183a7993239a",
+    "assets/profile/portrait-2024.webp": "c2f7218a54ef4db9b1a2c3034de1c3fd332ea3fbc14a49af82df41dd8c9b96ef",
+    "assets/profile/profile-cutout.webp": "cb9500df1b5d22d9450d00518b2698d334d60b8298221d964c8bf59cf9620897",
+    "assets/profile/profile-small.webp": "e15df3c8efd19111ab17e6b7ad1b7fbf7c920a44c197e92eb25395ffd2905339",
+    "assets/profile/profile.jpg": "c70de59f9cf29d1272931af6f9856e9247a7533d04561bd54eb9d3e30e607955",
+    "assets/profile/profile.webp": "a75c8b7fcfff1f5b2ebc4c1ddfcdbe7e5ea5ffa363c231566700b31d3a2afc3a",
+    "assets/brand/contact-sheet.jpg": "66c15db677860d94ffb76f7e0dea62ebe382af8c64128e0aedaa44e75d1f36d8",
+    "assets/brand/cover-facebook.png": "6f4471d7b12f1557fbcfeb7264d983e12e4f3e6aec4ff33e8ae0f2c350c04c02",
+    "assets/brand/cover-linkedin.png": "a6b65d41410e00747aa4ec3913d44a41ac16a9942cb0e0908c898c53169a24b4",
+    "assets/brand/cover-whatsapp-business.png": "c5ea829b2e805e4083d74ffe2545ff852d8d00a02f88a580c9fd437f4d17a7e5",
+    "assets/brand/cover-x.png": "8b523e2849475327e0b8574b19c339744a8f6762f84cb1ae8fa76d695d559d40",
+    "assets/brand/profile-square-400.jpg": "6ac3e1154aed662e90621632d55696579519e32d607f14d8fd4e940309703043",
+    "assets/brand/profile-square-800.jpg": "4c886d374603e0cda0b375bc99660a6580877c8f6adb59fff6d252c9183f0df5",
+    "assets/brand/provenance.json": "785afd21cc47f63e1407ea52c9c95e3ec6ebbc6c7e58dca1fabc6592c98ef819",
+    "assets/brand/README.md": "757bdfb26aa09ea54e4dea7d3e5f739641181144bb5fe9259226011cc737ce25",
+    "assets/brand/site-social.jpg": "1c47d6c9e7543a4c8cc66390bda4b538fc08f2c7a3fae5c2bf4f113eb42f7788",
+    "assets/logo.svg": "f6409743c0208ff67df5ef45621b414436d7254e8c4469e1b7c4cd53b23346c9",
+    "assets/social-card.jpg": "72d2dc0b23eb2761c2095125f4904bf150cf04ea9d9dc5ae96f2dbf7a7f824df"
+  },
+  "outputs": {
+    "assets/profile/hero-cutout.webp": {
+      "size": [
+        744,
+        914
+      ],
+      "mode": "RGBA",
+      "format": "WEBP",
+      "bytes": 362796,
+      "sha256": "d46a93e3b4e827c8b445cef84d427fa1d3479ce798067c60ed21099fd08194eb",
+      "decoded_sha256": "077febcfc807a499916c97e1a01de8a008ebad6f74955a00f1729df443f7232a"
+    },
+    "assets/experience/enactus-fayoum.webp": {
+      "size": [
+        1280,
+        831
+      ],
+      "mode": "RGB",
+      "format": "WEBP",
+      "bytes": 159326,
+      "sha256": "31b8a9dd0e838f8be1390b0787352bac4cd6f483951a25820da2ad71174ea381",
+      "decoded_sha256": "ec373d332f9f9e1459f86fc6b52a5d4148bafc29681e0fe2ee34c2c4e0d015c8"
+    },
+    "assets/experience/nti-huawei.webp": {
+      "size": [
+        1200,
+        900
+      ],
+      "mode": "RGB",
+      "format": "WEBP",
+      "bytes": 154258,
+      "sha256": "2121aa25b595885d1484553f62ccfb4794aafb8d7246433e949dfbd0ca8f971d",
+      "decoded_sha256": "6943eb96c38f1ce85c3156eec191967cde03a150003a08c0dba3cf5d51ab0451"
+    },
+    "assets/favicon-96.png": {
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 4018,
+      "sha256": "7003216c55c44440f0a6847f7e63c51721657d892e8bd681230f470aeecf4870",
+      "decoded_sha256": "b581ba17c68f1acd1c28afb140d246b6f836b8ff3d06eeb9b743552bc0fd0413"
+    },
+    "assets/apple-touch-icon.png": {
+      "size": [
+        180,
+        180
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "bytes": 6804,
+      "sha256": "fb3e813ef33f187d4c89e4d90b71a802fb0c8005637a03468d0aeb73bbcde8ac",
+      "decoded_sha256": "5a35471fed9b535ce07c72e5effaeed530296420f68b70c2f5fa2b569492bd2b"
+    },
+    "assets/favicon.svg": {
+      "viewBox": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "bytes": 352,
+      "sha256": "8a374653e2775345f5a04e5f5cbfd50f86ecd2cf2e0b0ae0f6608835761a5274"
+    }
+  }
+}

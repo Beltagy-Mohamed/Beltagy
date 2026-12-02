@@ -1,0 +1,222 @@
+:root {
+  --brand-red: #e00020;
+  --brand-on-red: #ffffff;
+  --theme-label-size: 1px;
+  --color-link: #bd001b;
+  --social-idle-bg: #ededf0;
+  --social-idle-text: #29292f;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #141417;
+  --color-surface: #1d1d22;
+  --color-surface-raised: #25252c;
+  --color-surface-accent: #34232b;
+  --color-text: #f5f5f7;
+  --color-muted: #d0d0d7;
+  --color-subtle: #bdbdc8;
+  --color-accent: #e00020;
+  --color-accent-hover: #bd001b;
+  --color-on-accent: #ffffff;
+  --color-link: #f5f5f7;
+  --color-border: #464650;
+  --color-interactive-border: #9696a3;
+  --color-positive: #f5f5f7;
+  --color-selection: #65323c;
+  --color-red: #e00020;
+  --color-on-red: #ffffff;
+  --color-inverse: #101013;
+  --color-inverse-raised: #29292f;
+  --color-inverse-text: #f5f5f7;
+  --color-inverse-muted: #d0d0d7;
+  --color-decoration: #e00020;
+  --color-frame: #777780;
+  --color-frame-strong: #9696a3;
+  --color-grid: #464650;
+  --color-matrix-bright: #4d2933;
+  --color-matrix-mid: #40242d;
+  --color-matrix-deep: #34232b;
+  --color-route: #bdbdc8;
+  --color-node: #1d1d22;
+  --color-node-border: #e00020;
+  --color-control-bg: #25252c;
+  --color-control-active: #3d2932;
+  --color-hero-glow: #3d222c;
+  --color-hero-mid: #1d1d22;
+  --color-hero-deep: #141417;
+  --color-name-stop: #e00020;
+  --shadow-soft: 0 3px 8px #00000020, 0 10px 28px #00000030;
+  --shadow-card: 0 6px 12px #00000025, 0 20px 42px #00000040;
+  --shadow-floating: 0 8px 18px #00000030, 0 24px 48px #00000050;
+  --shadow-portrait: 0 20px 32px #00000040;
+}
+/* Without JavaScript, keep complete content and honor the operating system. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg: #141417;
+    --color-surface: #1d1d22;
+    --color-surface-raised: #25252c;
+    --color-surface-accent: #34232b;
+    --color-text: #f5f5f7;
+    --color-muted: #d0d0d7;
+    --color-subtle: #bdbdc8;
+    --color-accent: #e00020;
+    --color-accent-hover: #bd001b;
+    --color-on-accent: #ffffff;
+    --color-link: #f5f5f7;
+    --color-border: #464650;
+    --color-interactive-border: #9696a3;
+    --color-positive: #f5f5f7;
+    --color-selection: #65323c;
+    --color-red: #e00020;
+    --color-on-red: #ffffff;
+    --color-inverse: #101013;
+    --color-inverse-raised: #29292f;
+    --color-inverse-text: #f5f5f7;
+    --color-inverse-muted: #d0d0d7;
+    --color-decoration: #e00020;
+    --color-frame: #777780;
+    --color-frame-strong: #9696a3;
+    --color-grid: #464650;
+    --color-matrix-bright: #4d2933;
+    --color-matrix-mid: #40242d;
+    --color-matrix-deep: #34232b;
+    --color-route: #bdbdc8;
+    --color-node: #1d1d22;
+    --color-node-border: #e00020;
+    --color-control-bg: #25252c;
+    --color-control-active: #3d2932;
+    --color-hero-glow: #3d222c;
+    --color-hero-mid: #1d1d22;
+    --color-hero-deep: #141417;
+    --color-name-stop: #e00020;
+    --shadow-soft: 0 3px 8px #00000020, 0 10px 28px #00000030;
+    --shadow-card: 0 6px 12px #00000025, 0 20px 42px #00000040;
+    --shadow-floating: 0 8px 18px #00000030, 0 24px 48px #00000050;
+    --shadow-portrait: 0 20px 32px #00000040;
+  }
+}
+
+[data-theme-toggle] {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--target);
+  min-block-size: var(--target);
+  padding: var(--space-2);
+  border: var(--border) solid var(--color-interactive-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-control-bg);
+  color: var(--color-text);
+  transition: background var(--duration) var(--easing), border-color var(--duration) var(--easing);
+}
+.theme-toggle { inline-size:var(--target); block-size:var(--target); }
+.theme-toggle .icon { position:absolute; transition:transform var(--duration) var(--easing),opacity var(--duration) var(--easing); }
+.theme-sun { opacity:1; transform:rotate(0) scale(1); }
+.theme-moon { opacity:0; transform:rotate(-70deg) scale(.3); }
+.theme-toggle[aria-pressed="true"] .theme-sun { opacity:0; transform:rotate(70deg) scale(.3); }
+.theme-toggle[aria-pressed="true"] .theme-moon { opacity:1; transform:rotate(0) scale(1); }
+[data-theme-toggle]:hover,[data-theme-toggle]:focus-visible {
+  border-color: var(--color-accent);
+  background: var(--color-control-active);
+}
+[data-theme-icon] { display: grid; place-items: center; inline-size: var(--space-6); block-size: var(--space-6); font-size: var(--text-xl); line-height: 1; }
+.wordmark-mark span { color: var(--color-inverse-text); }
+.social-link,.hero-links .social-link,.contact-section .social-link {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--space-12);
+  block-size: var(--space-12);
+  min-inline-size: var(--target);
+  min-block-size: var(--target);
+  padding: var(--space-3);
+  border: var(--border) solid var(--color-interactive-border);
+  border-radius: var(--radius-md);
+  background: var(--social-idle-bg);
+  color: var(--social-idle-text);
+  text-decoration: none;
+  transition: background var(--duration) var(--easing), color var(--duration) var(--easing), border-color var(--duration) var(--easing), transform var(--duration) var(--easing);
+}
+.contact-section .social-link { background: var(--social-idle-bg); color: var(--social-idle-text); }
+.social-link .icon { inline-size: var(--space-5); block-size: var(--space-5); }
+.social-label {
+  position: absolute;
+  inline-size: var(--theme-label-size);
+  block-size: var(--theme-label-size);
+  padding: 0;
+  margin: calc(-1 * var(--theme-label-size));
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.social-link:hover,.social-link:focus-visible,.social-link:focus-within,
+.hero-links .social-link:hover,.hero-links .social-link:focus-visible,.hero-links .social-link:focus-within,
+.contact-section .social-link:hover,.contact-section .social-link:focus-visible,.contact-section .social-link:focus-within {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: var(--brand-on-red);
+  text-decoration: none;
+  transform: translateY(var(--card-lift));
+}
+.contact-section .social-link,.footer-inner .social-link { background:var(--brand-red); color:var(--brand-on-red); border-color:var(--brand-red); }
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle .icon { transition:none; transform:none; }
+  .social-link:hover,.social-link:focus-visible,.social-link:focus-within,
+  .hero-links .social-link:hover,.hero-links .social-link:focus-visible,.hero-links .social-link:focus-within,
+  .contact-section .social-link:hover,.contact-section .social-link:focus-visible,.contact-section .social-link:focus-within { transform: none; }
+}
+/* Print resets come last and match the specificity of either dark path. */
+@media print {
+  :root,:root[data-theme],:root:not([data-theme]) {
+    color-scheme: light;
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-raised: #ffffff;
+    --color-surface-accent: #ffffff;
+    --color-text: #141417;
+    --color-muted: #44444c;
+    --color-subtle: #55555d;
+    --color-accent: #ad0019;
+    --color-accent-hover: #ad0019;
+    --color-on-accent: #ffffff;
+    --color-link: #ad0019;
+    --color-border: #777780;
+    --color-interactive-border: #696971;
+    --color-selection: #ffdce2;
+    --color-inverse: #ffffff;
+    --color-inverse-raised: #ffffff;
+    --color-inverse-text: #141417;
+    --color-inverse-muted: #44444c;
+    --color-decoration: #ad0019;
+    --color-frame: #777780;
+    --color-frame-strong: #777780;
+    --color-control-bg: #ffffff;
+    --color-control-active: #ffffff;
+    --color-name-stop: #ad0019;
+    --shadow-soft: none;
+    --shadow-card: none;
+    --shadow-floating: none;
+    --shadow-portrait: none;
+  }
+  [data-theme-toggle] { display: none !important; }
+  .social-link,.hero-links .social-link,.contact-section .social-link,
+  .social-link:hover,.social-link:focus-visible,.social-link:focus-within,
+  .hero-links .social-link:hover,.hero-links .social-link:focus-visible,.hero-links .social-link:focus-within,
+  .contact-section .social-link:hover,.contact-section .social-link:focus-visible,.contact-section .social-link:focus-within {
+    inline-size: auto;
+    block-size: auto;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border-color: var(--color-border);
+    transform: none;
+  }
+  .social-label { position: static; inline-size: auto; block-size: auto; margin: 0; overflow: visible; clip-path: none; white-space: normal; }
+}

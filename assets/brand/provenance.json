@@ -1,0 +1,663 @@
+{
+  "version": 1,
+  "created_date": "2026-12-01",
+  "palette": [
+    "#e00020",
+    "#141417",
+    "#f7f7f8"
+  ],
+  "identity": {
+    "name": "Beltagy El-Romhy",
+    "role": "Software / Data",
+    "warm_line": "A place for poetry."
+  },
+  "source": {
+    "path": "assets/profile/current-portrait.webp",
+    "size": [
+      744,
+      898
+    ],
+    "sha256": "a665e25996bd65497e4be710f7f08395a9375f391fd6ecd61c2be4ec8ae21f34",
+    "decoded_sha256": "42d97e487fd8b2a1fd1387fc28b9fcd5e8d81785a3bab4e24bc6dfd633f733ce",
+    "format": "lossless WebP",
+    "original_provenance": {
+      "input": "G:/Pictures/BAS/image.png",
+      "size": [
+        1264,
+        1632
+      ],
+      "mode": "RGB",
+      "sha256": "af5b65263879571c659ce4fbe5dfd56cf92892f0d53dfbc196209e5a6f641ba4",
+      "use": "Main portrait, About portrait and social-card photograph"
+    },
+    "original_opened_for_this_pack": false,
+    "provenance_document": "assets/profile/current-provenance.md"
+  },
+  "pipeline": "Existing lossless portrait only; Lanczos downscale; neutral background padding; rounded outer photo presentation masks for covers; no synthesis/retouch/relight/detail recovery/upscaling. JPEG quality 95, 4:4:4, optimized; PNG optimized.",
+  "runtime": {
+    "pillow": "12.1.1",
+    "freetype": "2.14.1",
+    "libjpeg": "8.0",
+    "raqm": false
+  },
+  "fonts": {
+    "assets/fonts/Manrope-Variable.ttf": {
+      "sha256": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+      "used": true,
+      "weights": [
+        500,
+        600,
+        700,
+        800
+      ],
+      "source_url": "https://raw.githubusercontent.com/google/fonts/3be84ecb1cb6f259e6766badc72d86fcb28f5232/ofl/manrope/Manrope%5Bwght%5D.ttf",
+      "local_integrity_checked": "2026-12-01",
+      "network_access_for_this_pack": false,
+      "license": "assets/fonts/OFL.txt",
+      "provenance": "assets/fonts/README.md"
+    },
+    "assets/fonts/arabic/Cairo-Variable.ttf": {
+      "sha256": "667c987182391c91f4e57a2f455b1794fb5e3ee6ca4ef3383e86bb690fa9c964",
+      "used": false,
+      "reason": "Local Pillow lacks RAQM; no broken unshaped Arabic rendered into images.",
+      "source_url": "https://raw.githubusercontent.com/google/fonts/a2c83daed9bc723922de8d0a9512990bd3d91df4/ofl/cairo/Cairo%5Bslnt%2Cwght%5D.ttf",
+      "local_integrity_checked": "2026-12-01",
+      "network_access_for_this_pack": false,
+      "license": "assets/fonts/arabic/OFL.txt",
+      "provenance": "assets/fonts/arabic/README.md"
+    }
+  },
+  "spec_sources": [
+    {
+      "platform": "LinkedIn",
+      "url": "https://www.linkedin.com/help/linkedin/answer/a568217",
+      "access_date": "2026-12-01",
+      "status": "verified_by_coordinator",
+      "advice": "1584x396; JPG/PNG; under 8 MB. Account UI still needs crop review."
+    },
+    {
+      "platform": "X",
+      "url": "https://help.x.com/en/managing-your-account/how-to-customize-your-profile",
+      "access_date": "2026-12-01",
+      "status": "verified_by_coordinator",
+      "advice": "1500x500 header; 400x400 profile recommendation."
+    },
+    {
+      "platform": "X",
+      "url": "https://help.x.com/en/managing-your-account/common-issues-when-uploading-profile-photo",
+      "access_date": "2026-12-01",
+      "status": "verified_by_coordinator",
+      "advice": "Header may lose 60 pixels at top/bottom; profile photo under 2 MB."
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/help/125379114252045",
+      "access_date": null,
+      "status": "not_fetched_not_verified",
+      "advice": "1702x630 working 2x export of an 851x315 Page-style canvas only; NOT an official personal-profile size assertion."
+    },
+    {
+      "platform": "WhatsApp Business",
+      "url": null,
+      "access_date": null,
+      "status": "no_official_exact_size_verified",
+      "advice": "1600x900 is an editorial 16:9 working proposal, NOT a verified official specification. Review inside the user's app."
+    }
+  ],
+  "safe_area_rationale": "Conservative manually chosen central essential text, reserved lower-left avatar zones; head boundary samples inside 94%-diameter circle for profiles. Contact sheet shows full ratios plus central 80%-width crops and, for X, 60px top/bottom loss. App/account layouts vary; these are NOT guaranteed platform-safe masks. Name/role are central, portrait/decorations are expendable at side crops.",
+  "publication": "Local files only; never uploaded; no account access or claim of all-platform approval.",
+  "preserved_files": {
+    "assets/fonts/arabic/Cairo-Variable.ttf": "667c987182391c91f4e57a2f455b1794fb5e3ee6ca4ef3383e86bb690fa9c964",
+    "assets/fonts/arabic/OFL.txt": "a4554e1799d42e1405924b61eb0e0722ae1623b1f1f07f995348f96c496362a9",
+    "assets/fonts/arabic/README.md": "dd4f82d7279b8c7e7fe0cc65d7207ec2aedad1e77dbd00bf5cc9a2d4e5f53a66",
+    "assets/fonts/FONTLOG.txt": "b6b54bcc1dbd1b18d5afd087ec0b578097644b1c9ec3e0a642d4df7808f449c2",
+    "assets/fonts/Manrope-Variable.ttf": "3ae11c49db0455a3cc33e37d380f20fdb8c7f8b41dc07625c177e3d87a9d6ae6",
+    "assets/fonts/OFL.txt": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b",
+    "assets/fonts/README.md": "d6a08eb26b5d141638a09c82145f65a88bfb277c49829dec84687b06fdfd8832",
+    "assets/profile/current-about.webp": "138f7619c06619288792e7d0c0bb0662b7ce49e648f6e297db5b21b72f44ec39",
+    "assets/profile/current-matte.png": "7f1a14a64a593891eb1d1196ad5f36969dcdd78ab76b7cee8c2e9b36b848c3a9",
+    "assets/profile/current-portrait.webp": "a665e25996bd65497e4be710f7f08395a9375f391fd6ecd61c2be4ec8ae21f34",
+    "assets/profile/current-provenance.md": "84b52963346964a280615db59fb1930d896febffc3cc6cd389f141ce1477c8cc",
+    "assets/profile/current-social.jpg": "bcbb8355c2299e8ff60e521d08fcdb8980f8db646261150eb2f62ef8ee1e3467",
+    "assets/profile/portrait-2024-provenance.md": "46feacca76ae83c5d473c5bfe71865261de0e3e2541c113818d236e22339c5c6",
+    "assets/profile/portrait-2024-social.jpg": "1f24925564b1bf00d973402d9110035c0495391e4e66e9d01b24183a7993239a",
+    "assets/profile/portrait-2024.webp": "c2f7218a54ef4db9b1a2c3034de1c3fd332ea3fbc14a49af82df41dd8c9b96ef",
+    "assets/profile/profile-cutout.webp": "cb9500df1b5d22d9450d00518b2698d334d60b8298221d964c8bf59cf9620897",
+    "assets/profile/profile-small.webp": "e15df3c8efd19111ab17e6b7ad1b7fbf7c920a44c197e92eb25395ffd2905339",
+    "assets/profile/profile.jpg": "c70de59f9cf29d1272931af6f9856e9247a7533d04561bd54eb9d3e30e607955",
+    "assets/profile/profile.webp": "a75c8b7fcfff1f5b2ebc4c1ddfcdbe7e5ea5ffa363c231566700b31d3a2afc3a",
+    "assets/social-card.jpg": "72d2dc0b23eb2761c2095125f4904bf150cf04ea9d9dc5ae96f2dbf7a7f824df"
+  },
+  "outputs": {
+    "profile-square-800.jpg": {
+      "bytes": 97601,
+      "sha256": "4c886d374603e0cda0b375bc99660a6580877c8f6adb59fff6d252c9183f0df5",
+      "size": [
+        800,
+        800
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "decoded_sha256": "542b15d3db4f8226f21ce7472e72e88a4b17af2cbd203c4c5f897e643ff95dd3",
+      "layout": {
+        "texts": [],
+        "safe": [
+          0,
+          0,
+          800,
+          800
+        ],
+        "avatar": null,
+        "profile_geometry": {
+          "portrait_box": [
+            6,
+            82,
+            601,
+            800
+          ],
+          "scale": 0.7997311827956989,
+          "face_center": [
+            400.26747311827955,
+            433.8817204301075
+          ],
+          "head_extrema": [
+            [
+              229.92473118279568,
+              162.77284946236557
+            ],
+            [
+              405.8655913978494,
+              157.9744623655914
+            ],
+            [
+              587.4045698924731,
+              245.94489247311827
+            ],
+            [
+              577.8077956989247,
+              407.49059139784947
+            ],
+            [
+              555.4153225806451,
+              534.6478494623656
+            ],
+            [
+              199.53494623655914,
+              421.0860215053763
+            ]
+          ],
+          "head_points_note": "Conservative manually inspected head/hair boundary samples, not biometric landmarks.",
+          "operation": "entire existing portrait Lanczos-downscaled; bottom-aligned on neutral canvas; no subject upscaling/cropping/retouch"
+        }
+      }
+    },
+    "profile-square-400.jpg": {
+      "bytes": 32066,
+      "sha256": "6ac3e1154aed662e90621632d55696579519e32d607f14d8fd4e940309703043",
+      "size": [
+        400,
+        400
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "decoded_sha256": "1eb585913b3977e4f5a47de065a0606753cbd7b2ea127717e9908cc912aa9287",
+      "layout": {
+        "texts": [],
+        "safe": [
+          0,
+          0,
+          400,
+          400
+        ],
+        "avatar": null,
+        "profile_geometry": {
+          "portrait_box": [
+            3,
+            40,
+            301,
+            400
+          ],
+          "scale": 0.40053763440860213,
+          "face_center": [
+            200.46505376344084,
+            216.23655913978493
+          ],
+          "head_extrema": [
+            [
+              115.1505376344086,
+              80.45430107526882
+            ],
+            [
+              203.26881720430106,
+              78.0510752688172
+            ],
+            [
+              294.19086021505376,
+              122.11021505376344
+            ],
+            [
+              289.38440860215053,
+              203.01881720430106
+            ],
+            [
+              278.16935483870964,
+              266.7043010752688
+            ],
+            [
+              99.93010752688171,
+              209.8279569892473
+            ]
+          ],
+          "head_points_note": "Conservative manually inspected head/hair boundary samples, not biometric landmarks.",
+          "operation": "entire existing portrait Lanczos-downscaled; bottom-aligned on neutral canvas; no subject upscaling/cropping/retouch"
+        }
+      }
+    },
+    "cover-linkedin.png": {
+      "bytes": 124784,
+      "sha256": "a6b65d41410e00747aa4ec3913d44a41ac16a9942cb0e0908c898c53169a24b4",
+      "size": [
+        1584,
+        396
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "decoded_sha256": "ead326ddeb33914f10c9114189ca8033e4f25ccfe160d753f4fc17b421436a41",
+      "layout": {
+        "texts": [
+          {
+            "text": "Software / Data",
+            "bbox": [
+              450,
+              84,
+              723,
+              112
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 36,
+            "weight": 700
+          },
+          {
+            "text": "Beltagy El-Romhy",
+            "bbox": [
+              450,
+              151,
+              963,
+              210
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 59,
+            "weight": 800
+          },
+          {
+            "text": "A place for poetry.",
+            "bbox": [
+              450,
+              245,
+              693,
+              273
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 28,
+            "weight": 500
+          }
+        ],
+        "safe": [
+          430,
+          60,
+          1145,
+          336
+        ],
+        "avatar": [
+          0,
+          230,
+          410,
+          396
+        ],
+        "portrait_box": [
+          1190,
+          34,
+          1480,
+          384
+        ],
+        "portrait_scale": 0.3897849462365591,
+        "presentation": "downscaled existing neutral portrait; rounded presentation mask on the outer photo rectangle only"
+      }
+    },
+    "cover-x.png": {
+      "bytes": 140472,
+      "sha256": "8b523e2849475327e0b8574b19c339744a8f6762f84cb1ae8fa76d695d559d40",
+      "size": [
+        1500,
+        500
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "decoded_sha256": "1d489350043bec0e57a3e6792d4e4c813d4524f56a7dc2895be628148315c33f",
+      "layout": {
+        "texts": [
+          {
+            "text": "Software / Data",
+            "bbox": [
+              420,
+              119,
+              712,
+              148
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 38,
+            "weight": 700
+          },
+          {
+            "text": "Beltagy El-Romhy",
+            "bbox": [
+              420,
+              193,
+              959,
+              255
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 62,
+            "weight": 800
+          },
+          {
+            "text": "A place for poetry.",
+            "bbox": [
+              420,
+              292,
+              674,
+              321
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 30,
+            "weight": 500
+          }
+        ],
+        "safe": [
+          395,
+          70,
+          1125,
+          420
+        ],
+        "avatar": [
+          0,
+          310,
+          380,
+          500
+        ],
+        "portrait_box": [
+          1150,
+          70,
+          1460,
+          444
+        ],
+        "portrait_scale": 0.4166666666666667,
+        "presentation": "downscaled existing neutral portrait; rounded presentation mask on the outer photo rectangle only"
+      }
+    },
+    "cover-facebook.png": {
+      "bytes": 198622,
+      "sha256": "6f4471d7b12f1557fbcfeb7264d983e12e4f3e6aec4ff33e8ae0f2c350c04c02",
+      "size": [
+        1702,
+        630
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "decoded_sha256": "8cc3dec4c096c3c68671c0148638d4c6d31bb3297bfb9280f84326aad8a64138",
+      "layout": {
+        "texts": [
+          {
+            "text": "Software / Data",
+            "bbox": [
+              480,
+              180,
+              801,
+              212
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 42,
+            "weight": 700
+          },
+          {
+            "text": "Beltagy El-Romhy",
+            "bbox": [
+              480,
+              260,
+              1036,
+              325
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 64,
+            "weight": 800
+          },
+          {
+            "text": "A place for poetry.",
+            "bbox": [
+              480,
+              366,
+              750,
+              397
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 32,
+            "weight": 500
+          }
+        ],
+        "safe": [
+          450,
+          100,
+          1210,
+          505
+        ],
+        "avatar": [
+          0,
+          380,
+          440,
+          630
+        ],
+        "portrait_box": [
+          1260,
+          92,
+          1650,
+          563
+        ],
+        "portrait_scale": 0.5241935483870968,
+        "presentation": "downscaled existing neutral portrait; rounded presentation mask on the outer photo rectangle only"
+      }
+    },
+    "cover-whatsapp-business.png": {
+      "bytes": 248315,
+      "sha256": "c5ea829b2e805e4083d74ffe2545ff852d8d00a02f88a580c9fd437f4d17a7e5",
+      "size": [
+        1600,
+        900
+      ],
+      "mode": "RGB",
+      "format": "PNG",
+      "decoded_sha256": "40a9249195a56b844cadd12791590a68eb7d1443ceb45a2c1eb76b7ad49a50a1",
+      "layout": {
+        "texts": [
+          {
+            "text": "Software / Data",
+            "bbox": [
+              430,
+              220,
+              766,
+              254
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 44,
+            "weight": 700
+          },
+          {
+            "text": "Beltagy",
+            "bbox": [
+              430,
+              310,
+              753,
+              396
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 86,
+            "weight": 800
+          },
+          {
+            "text": "El-Romhy",
+            "bbox": [
+              430,
+              408,
+              836,
+              493
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 86,
+            "weight": 800
+          },
+          {
+            "text": "A place for poetry.",
+            "bbox": [
+              430,
+              551,
+              719,
+              585
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 34,
+            "weight": 500
+          }
+        ],
+        "safe": [
+          400,
+          150,
+          1100,
+          710
+        ],
+        "avatar": [
+          0,
+          640,
+          380,
+          900
+        ],
+        "portrait_box": [
+          1110,
+          180,
+          1550,
+          711
+        ],
+        "portrait_scale": 0.5913978494623656,
+        "presentation": "downscaled existing neutral portrait; rounded presentation mask on the outer photo rectangle only"
+      }
+    },
+    "site-social.jpg": {
+      "bytes": 93690,
+      "sha256": "1c47d6c9e7543a4c8cc66390bda4b538fc08f2c7a3fae5c2bf4f113eb42f7788",
+      "size": [
+        1200,
+        630
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "decoded_sha256": "3c5e214f646b5f9a39d81591c7efcb55ea96a02b70a018aabd154c1a281ff225",
+      "layout": {
+        "texts": [
+          {
+            "text": "Software / Data",
+            "bbox": [
+              280,
+              123,
+              536,
+              150
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 34,
+            "weight": 700
+          },
+          {
+            "text": "Beltagy",
+            "bbox": [
+              280,
+              195,
+              545,
+              265
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 70,
+            "weight": 800
+          },
+          {
+            "text": "El-Romhy",
+            "bbox": [
+              280,
+              275,
+              614,
+              344
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 70,
+            "weight": 800
+          },
+          {
+            "text": "A place for poetry.",
+            "bbox": [
+              280,
+              397,
+              523,
+              425
+            ],
+            "font": "assets/fonts/Manrope-Variable.ttf",
+            "size_px": 28,
+            "weight": 500
+          }
+        ],
+        "safe": [
+          260,
+          90,
+          790,
+          500
+        ],
+        "avatar": [
+          0,
+          420,
+          240,
+          630
+        ],
+        "portrait_box": [
+          815,
+          110,
+          1145,
+          508
+        ],
+        "portrait_scale": 0.4435483870967742,
+        "presentation": "downscaled existing neutral portrait; rounded presentation mask on the outer photo rectangle only"
+      }
+    },
+    "contact-sheet.jpg": {
+      "bytes": 607335,
+      "sha256": "66c15db677860d94ffb76f7e0dea62ebe382af8c64128e0aedaa44e75d1f36d8",
+      "size": [
+        1800,
+        2490
+      ],
+      "mode": "RGB",
+      "format": "JPEG",
+      "decoded_sha256": "6c577e8a9f731ca3bfff92b7af6e3b036c904b3acade11761095b5fa0cf0ecb3",
+      "layout": {
+        "texts": [],
+        "safe": [
+          0,
+          0,
+          1800,
+          2490
+        ],
+        "avatar": null,
+        "diagnostic_only": true,
+        "note": "Contact sheet includes original full ratios, circle and conservative center-crop previews. Overlays are NOT in usable exports."
+      }
+    },
+    "README.md": {
+      "bytes": 6356,
+      "sha256": "757bdfb26aa09ea54e4dea7d3e5f739641181144bb5fe9259226011cc737ce25"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+/* Complete chronological articles are the baseline. Only a rendered scene replaces them. */
+[data-journey] {
+  --journey-stage-bg:#f7f7f8;
+  --journey-card-bg:rgb(255 255 255 / .97);
+  --journey-card-shadow:0 .75rem 2.5rem rgb(20 20 23 / .08);
+}
+html[data-theme="dark"] [data-journey] {
+  --journey-stage-bg:#141417;
+  --journey-card-bg:rgb(29 29 34 / .97);
+  --journey-card-shadow:0 .75rem 2.5rem rgb(0 0 0 / .18);
+}
+[data-journey] .journey-stories {
+  display:grid;
+  align-items:start;
+  gap:clamp(2rem,5vh,3.5rem);
+  min-inline-size:0;
+}
+[data-journey] .journey-chapter,
+[data-journey]:not(.is-enhanced) .journey-chapter + .journey-chapter {
+  display:block;
+  position:static;
+  margin-block:0;
+  background:var(--color-surface);
+  scroll-margin-block-start:calc(var(--journey-header-offset,0px) + 2rem);
+}
+[data-journey].is-enhanced .journey-layout { display:block; }
+[data-journey] .journey-controls { margin-block-end:var(--space-8); }
+[data-journey] .journey-chapter :is(h3,a) { scroll-margin-block-start:calc(var(--journey-header-offset,0px) + 3rem); }
+[data-journey] :is(.journey-steps button,.journey-navigation button) { min-block-size:44px; min-inline-size:44px; }
+[data-journey-runtime] { margin-block:0 var(--space-6); color:var(--color-muted); }
+[data-journey-runtime] p { margin-block:0 .75rem; max-inline-size:70ch; }
+[data-journey-runtime] button {
+  min-block-size:44px;
+  padding:.5rem 1rem;
+  border:1px solid var(--color-interactive-border);
+  border-radius:var(--radius-sm,.375rem);
+  background:var(--color-surface);
+  color:var(--color-text);
+  font:inherit;
+  cursor:pointer;
+}
+[data-journey-runtime][hidden], [data-journey-runtime] button[hidden] { display:none; }
+
+[data-journey] .t3d { display:none; }
+html.has-3d [data-journey] .t3d {
+  display:block;
+  position:relative;
+  height:calc(var(--n,5) * 85vh + 100vh);
+  background:var(--journey-stage-bg);
+}
+html.has-3d [data-journey] [data-journey-fallback] { display:none; }
+[data-journey] .t3d-stage {
+  position:sticky;
+  top:var(--journey-header-offset,0px);
+  height:calc(100vh - var(--journey-header-offset,0px));
+  height:calc(100svh - var(--journey-header-offset,0px));
+  inline-size:100%;
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--journey-stage-bg);
+}
+/* A hidden, viewport-sized staging surface lets WebGL initialize without a layout jump. */
+[data-journey] .t3d.is-preparing {
+  display:block;
+  position:fixed;
+  inset:0;
+  height:100vh;
+  visibility:hidden;
+  pointer-events:none;
+}
+[data-journey] .t3d-stage > canvas {
+  position:absolute;
+  inset:0;
+  inline-size:100%;
+  block-size:100%;
+  display:block;
+  pointer-events:none;
+}
+[data-journey] [data-t3d-cards] {
+  position:absolute;
+  inset-block:4.5rem;
+  inset-inline-start:clamp(12rem,24vw,23rem);
+  inline-size:min(540px,46vw);
+  pointer-events:none;
+}
+[data-journey] [data-card] {
+  position:absolute;
+  inset-block-start:50%;
+  inset-inline:0;
+  max-block-size:100%;
+  overflow:auto;
+  padding:clamp(1.25rem,2.6vw,2.5rem);
+  border:0;
+  border-radius:var(--radius-lg,1rem);
+  background:var(--journey-card-bg);
+  color:var(--color-text);
+  box-shadow:var(--journey-card-shadow);
+  font-size:max(1rem,16px);
+  line-height:1.8;
+  transform:translateY(-50%);
+  visibility:hidden;
+  opacity:0;
+  pointer-events:none;
+}
+[data-journey] [data-card].is-active {
+  visibility:visible;
+  opacity:1;
+  pointer-events:auto;
+}
+[data-journey] [data-card] h3 {
+  color:var(--color-accent);
+  font-size:clamp(1.65rem,2.4vw,2.4rem);
+  line-height:1.3;
+  margin-block:0 1rem;
+}
+[data-journey] [data-card] p { color:var(--color-text); margin-block:0 1rem; }
+[data-journey] [data-card] :is(.eyebrow,time),
+[data-journey] .t3d-rail button span { color:var(--color-link); }
+[data-journey] [data-card] :is(a,button) { min-block-size:44px; }
+[data-journey] [data-card] .journey-sources a { display:inline-flex; align-items:center; }
+[data-journey] .t3d-rail {
+  position:absolute;
+  z-index:2;
+  inset-block-start:50%;
+  inset-inline-start:clamp(1rem,3vw,3rem);
+  display:grid;
+  gap:.5rem;
+  max-inline-size:clamp(10rem,18vw,16rem);
+  transform:translateY(-50%);
+}
+[data-journey] .t3d-rail button {
+  display:grid;
+  gap:.125rem;
+  min-block-size:44px;
+  min-inline-size:44px;
+  padding:.5rem .875rem;
+  border:0;
+  border-inline-start:3px solid transparent;
+  border-radius:var(--radius-sm,.375rem);
+  background:var(--journey-card-bg);
+  color:var(--color-text);
+  text-align:start;
+  font:inherit;
+  font-size:1rem;
+  line-height:1.5;
+  cursor:pointer;
+}
+[data-journey] .t3d-rail button span { font-size:.875rem; }
+[data-journey] .t3d-rail button[aria-pressed="true"] { border-inline-start-color:var(--color-accent); }
+[data-journey] [data-t3d-loading] {
+  position:absolute;
+  inset-inline-start:clamp(1rem,3vw,3rem);
+  inset-block-end:calc(1rem + env(safe-area-inset-bottom,0px));
+  max-inline-size:35ch;
+  padding:.5rem .75rem;
+  border-radius:var(--radius-sm,.375rem);
+  background:var(--journey-card-bg);
+  color:var(--color-muted);
+  font-size:max(.875rem,14px);
+}
+[data-journey] [data-t3d-loading][hidden] { display:none; }
+
+@media (min-width:64.001rem) {
+  [data-journey].is-enhanced .journey-layout {
+    display:grid;
+    grid-template-columns:minmax(13rem,1fr) minmax(0,2fr);
+    gap:var(--space-10);
+    align-items:start;
+  }
+  html.has-3d [data-journey].is-enhanced [data-journey-fallback] { display:none; }
+}
+/* Below desktop width, three columns leave the moving scene only a sliver. */
+@media (max-width:64rem) {
+  [data-journey] .t3d-rail { display:none; }
+  [data-journey] [data-t3d-cards] {
+    inset-block-start:auto;
+    inset-block-end:calc(.75rem + env(safe-area-inset-bottom,0px));
+    inset-inline:.75rem;
+    inline-size:auto;
+    block-size:48vh;
+    block-size:48svh;
+  }
+  [data-journey] [data-card] {
+    inset-block-start:auto;
+    inset-block-end:0;
+    padding:1rem 1.25rem;
+    font-size:max(1rem,16px);
+    line-height:1.8;
+    transform:none;
+  }
+  [data-journey] [data-card] h3 { font-size:1.5rem; }
+}
+/* The loader transfers focus before hiding the scene on reduced-motion changes. */
+@media print {
+  [data-journey] .t3d,
+  html.has-3d [data-journey] .t3d,
+  [data-journey] .t3d.is-preparing { display:none !important; }
+  [data-journey] .journey-layout,
+  html.has-3d [data-journey].is-enhanced [data-journey-fallback] { display:block !important; }
+  [data-journey] .journey-stories { display:block; }
+  [data-journey] .journey-controls { display:none !important; }
+  [data-journey-runtime] { display:none !important; }
+  [data-journey] .journey-chapter {
+    display:block !important;
+    position:static;
+    box-shadow:none;
+    margin-block:0 var(--space-6);
+    break-inside:avoid;
+  }
+}
