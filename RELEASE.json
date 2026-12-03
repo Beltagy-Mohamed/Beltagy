@@ -1,18 +1,18 @@
 {
   "schema": 2,
-  "prepared_on": "2026-12-02T23:46:18.172680+00:00",
-  "purpose": "Tested loading-performance update prepared for GitHub Pages publication.",
-  "base_commit": "31198e2d244c4b4cb3b69ce5678f6132c33ca245",
-  "file_count_including_this_record": 89,
+  "prepared_on": "2026-12-03T00:51:34.841944+00:00",
+  "purpose": "English professional-positioning alignment prepared for GitHub Pages publication.",
+  "base_commit": "e20549e3e3cb55c4c64cfbe7489676b90c5c4b3d",
+  "file_count_including_this_record": 90,
   "changes": [
-    "Full variable WOFF2 fonts with existing glyphs, axes and font-display behavior.",
-    "Responsive portrait variants preserve framing and alpha; hero remains high priority.",
-    "Existing theme bootstrap is inlined before styles without changing its behavior.",
-    "Three.js renders title placeholders without awaiting fonts or every photo.",
-    "Independent photo upgrades retain geometry, cleanup and accessible fallbacks.",
-    "Newer repository README and retained static tests are preserved."
+    "Align formal English copy and professional metadata with the Arabic AI Automation Engineer focus.",
+    "Include the formed-team role and the same three current-work examples, with owner approval for every drafted reply.",
+    "Preserve Arabic, design, runtime scripts, project caveats and the existing Google verification file.",
+    "Refresh the release inventory to include that verification file and the updated English page."
   ],
-  "completed_candidate_verification": {
+  "previous_performance_verification": {
+    "source_commit": "3e52347f5eb954b198d895376afbbffa4395a569",
+    "scope": "Historical performance-candidate results for that source commit, not rerun or claimed for this copy-only update.",
     "commands_passed": 11,
     "asset_tests": 6,
     "html_preservation_tests": 3,
@@ -121,7 +121,8 @@
     "assets/vendor/three/PROVENANCE.md": "3ca36538e3fd500460fb11a06ac550c9cb397efd27add0de2ddc040fac03d41c",
     "assets/vendor/three/three.core.min.js": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
     "assets/vendor/three/three.module.min.js": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
-    "index.html": "876a59c4950bf675fd10a996fd1cf019178ea1acc387b023dea2d7491685213b",
+    "google805526435349dd6d.html": "c5d1e36a9785ff40b717f722b754bc414a094be3dabbe6c61f1c522590e1d6c7",
+    "index.html": "e6188b40cbeef35137682e101e05339291bc0427a0534199f8d764517a991aad",
     "sitemap.xml": "54a75e51eac513a655e2a10a7ceef76afd5d0648eb3b51fb03252a3e0c14d765",
     "tests/test_site_integrity.py": "0e9c00905a818866d0f6c7d1a840de09e4afbb992217856d93779d01e2589a35"
   }
