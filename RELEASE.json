@@ -3,7 +3,7 @@
   "prepared_on": "2026-12-24T21:44:04+00:00",
   "purpose": "Add Ridga as a featured project with its links to Arabic and English technical site.",
   "base_commit": "e20549e3e3cb55c4c64cfbe7489676b90c5c4b3d",
-  "file_count_including_this_record": 91,
+  "file_count_including_this_record": 92,
   "changes": [
     "Align formal English copy and professional metadata with the Arabic AI Automation Engineer focus.",
     "Include the formed-team role and the same three current-work examples, with owner approval for every drafted reply.",
@@ -137,6 +137,5 @@
     "index.html": "753969ff847c3c5efb5366b1e3a4b6efe901f4b897fb2bc9843f312588abe5fc",
     "sitemap.xml": "54a75e51eac513a655e2a10a7ceef76afd5d0648eb3b51fb03252a3e0c14d765",
     "tests/test_site_integrity.py": "0e9c00905a818866d0f6c7d1a840de09e4afbb992217856d93779d01e2589a35"
-  },
-  "file_count": 92
+  }
 }
