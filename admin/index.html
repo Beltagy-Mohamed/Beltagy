@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>تعديل محتوى الموقع</title>
+<style>
+  :root{--bg:#f7f4ee;--card:#fff;--ink:#14161c;--muted:#5b5f6a;--accent:#c8102e;--line:#e5ded2;--ok:#137333}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;background:rgba(247,244,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;z-index:5}
+  header h1{font-size:19px;margin:0;flex:1}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 120px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .card h2{margin:0 0 6px;font-size:16px}
+  .muted{color:var(--muted);font-size:14px;line-height:1.7}
+  label{display:block;font-size:13px;color:var(--muted);margin:14px 0 5px}
+  textarea,input[type=password],input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;line-height:1.7;background:#fffdf9}
+  textarea{resize:vertical;min-height:44px}
+  textarea.changed{border-color:var(--accent);background:#fff5f6}
+  button{border:0;border-radius:999px;padding:10px 22px;font:inherit;font-size:15px;cursor:pointer;background:var(--ink);color:#fff}
+  button.primary{background:var(--accent)}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  button:disabled{opacity:.45;cursor:default}
+  .tabs{display:flex;gap:8px}
+  .tabs button{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .tabs button.on{background:var(--ink);color:#fff}
+  #status{font-size:14px;min-height:20px}
+  #status.ok{color:var(--ok)} #status.err{color:var(--accent)}
+  .group-title{margin:26px 4px 4px;font-size:15px;color:var(--accent)}
+  a{color:var(--accent)}
+  ol{line-height:2;font-size:14px;padding-inline-start:20px}
+  code{direction:ltr;unicode-bidi:embed;background:#f0eadd}
+</style>
+</head>
+<body>
+<header>
+  <h1>تعديل محتوى الموقع</h1>
+  <div class="tabs">
+    <button id="tab-ar" class="on" type="button">العربي</button>
+    <button id="tab-en" type="button">English</button>
+  </div>
+  <button id="save" class="primary" type="button" disabled>حفظ ونشر</button>
+</header>
+<main>
+  <div class="card" id="token-card">
+    <h2>مرة واحدة: مفتاح GitHub</h2>
+    <p class="muted">الصفحة دي بتعدّل ملفات الموقع على GitHub مباشرة، فمحتاجة مفتاح من حسابك. المفتاح بيتحفظ في متصفحك بس، ومش بيتبعت لأي مكان غير GitHub.</p>
+    <ol>
+      <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء مفتاح جديد</a> وسجّل دخول.</li>
+      <li>في <b>Repository access</b> اختار <b>Only select repositories</b> واختار <b>Beltagy</b> بس.</li>
+      <li>في <b>Permissions ← Repository permissions</b> خلّي <b>Contents</b> على <b>Read and write</b>.</li>
+      <li>دوس <b>Generate token</b> وانسخ المفتاح والصقه هنا.</li>
+    </ol>
+    <label for="token">المفتاح</label>
+    <input type="password" id="token" placeholder="github_pat_..." autocomplete="off">
+    <p style="margin-top:14px"><button id="connect" type="button">اتصال وتحميل المحتوى</button>
+    <button id="forget" class="ghost" type="button">مسح المفتاح من المتصفح</button></p>
+  </div>
+  <p id="status" role="status"></p>
+  <div id="fields"></div>
+</main>
+<script>
+"use strict";
+const REPO = "Beltagy-Mohamed/Beltagy";
+const FILES = { ar: "ar/index.html", en: "index.html" };
+const SECTION_NAMES = {
+  home:"أول الموقع", about:"عنّي", journey:"الحكاية", projects:"المشاريع",
+  skills:"المهارات", experience:"الخبرة", certifications:"الشهادات",
+  recommendations:"آراء الناس", contact:"تواصل", other:"أجزاء تانية"
+};
+let lang = "ar";
+const state = { ar: null, en: null }; // {sha, fields:[{el index, original, value, group, label}]}
+const $ = id => document.getElementById(id);
+const status = (msg, cls) => { const s = $("status"); s.textContent = msg; s.className = cls || ""; };
+const token = () => localStorage.getItem("beltagy-site-token") || "";
+
+async function api(path, opts) {
+  const r = await fetch("https://api.github.com" + path, Object.assign({
+    headers: {
+      "Authorization": "Bearer " + token(),
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28"
+    }
+  }, opts || {}));
+  if (!r.ok) throw new Error("GitHub رد بـ " + r.status + " — اتأكد من المفتاح وصلاحياته");
+  return r.json();
+}
+const b64decode = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const b64encode = str => { const bytes = new TextEncoder().encode(str); let bin = "";
+  for (let i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return btoa(bin); };
+
+function editableElements(doc) {
+  const els = [...doc.querySelectorAll("h1,h2,h3,p,li,figcaption,.eyebrow,.button,.text-link,strong")];
+  return els.filter(el => {
+    if (el.closest("script,style,nav,header,footer")) return false;
+    if (el.querySelector("svg,img,button,input,textarea,select")) return false;
+    if (el.querySelector("a") && el.tagName !== "A") return false;
+    const text = el.textContent.trim();
+    if (text.length < 2) return false;
+    // skip containers whose text is mostly nested editable children
+    if ([...el.children].some(c => ["H1","H2","H3","P","LI"].includes(c.tagName))) return false;
+    return true;
+  });
+}
+function fieldText(el) {
+  const clone = el.cloneNode(true);
+  clone.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
+  return clone.textContent.replace(/[ \t]+/g, " ").trim();
+}
+function groupOf(el) {
+  const sec = el.closest("section[id]");
+  if (sec) return SECTION_NAMES[sec.id] || sec.id;
+  if (el.closest(".focus-strip")) return "شريط التركيز";
+  return SECTION_NAMES.other;
+}
+
+async function load(which) {
+  const data = await api("/repos/" + REPO + "/contents/" + FILES[which] + "?ref=main");
+  const html = b64decode(data.content);
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const fields = editableElements(doc).map((el, i) => ({
+    index: i, group: groupOf(el), tag: el.tagName.toLowerCase(),
+    original: fieldText(el), value: fieldText(el)
+  }));
+  state[which] = { sha: data.sha, fields };
+}
+
+function render() {
+  const wrap = $("fields"); wrap.innerHTML = "";
+  const st = state[lang];
+  if (!st) { wrap.innerHTML = '<p class="muted">لسه المحتوى ما اتحمّلش.</p>'; return; }
+  let lastGroup = "";
+  st.fields.forEach(f => {
+    if (f.group !== lastGroup) {
+      lastGroup = f.group;
+      const h = document.createElement("h2"); h.className = "group-title"; h.textContent = f.group;
+      wrap.appendChild(h);
+    }
+    const card = document.createElement("div"); card.className = "card";
+    const ta = document.createElement("textarea");
+    ta.value = f.value;
+    ta.rows = Math.min(6, Math.max(1, Math.ceil(f.value.length / 70)));
+    ta.dir = lang === "ar" ? "rtl" : "ltr";
+    ta.classList.toggle("changed", f.value !== f.original);
+    ta.addEventListener("input", () => {
+      f.value = ta.value;
+      ta.classList.toggle("changed", f.value !== f.original);
+      updateSave();
+    });
+    card.appendChild(ta);
+    wrap.appendChild(card);
+  });
+  updateSave();
+}
+function changedCount() {
+  return ["ar", "en"].reduce((n, l) => n + (state[l] ? state[l].fields.filter(f => f.value !== f.original).length : 0), 0);
+}
+function updateSave() {
+  const n = changedCount();
+  $("save").disabled = n === 0;
+  $("save").textContent = n ? "حفظ ونشر (" + n + " تعديل)" : "حفظ ونشر";
+}
+
+async function sha256hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function buildUpdated(which) {
+  // re-fetch fresh, apply changed fields by index after verifying originals
+  const data = await api("/repos/" + REPO + "/contents/" + FILES[which] + "?ref=main");
+  const html = b64decode(data.content);
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const els = editableElements(doc);
+  const changed = state[which].fields.filter(f => f.value !== f.original);
+  for (const f of changed) {
+    const el = els[f.index];
+    if (!el || fieldText(el) !== f.original)
+      throw new Error("المحتوى اتغير من مكان تاني من ساعة ما فتحت الصفحة. حدّث الصفحة وعدّل من جديد.");
+    el.innerHTML = "";
+    f.value.split("\n").forEach((line, i, arr) => {
+      el.appendChild(doc.createTextNode(line));
+      if (i < arr.length - 1) el.appendChild(doc.createElement("br"));
+    });
+  }
+  return "<!DOCTYPE html>\n" + doc.documentElement.outerHTML + "\n";
+}
+
+async function save() {
+  $("save").disabled = true;
+  status("بيحفظ وبينشر…");
+  try {
+    const updates = {};
+    for (const l of ["ar", "en"])
+      if (state[l] && state[l].fields.some(f => f.value !== f.original))
+        updates[FILES[l]] = await buildUpdated(l);
+    // keep RELEASE.json hashes in sync for changed files
+    const relData = await api("/repos/" + REPO + "/contents/RELEASE.json?ref=main");
+    const rel = JSON.parse(b64decode(relData.content));
+    for (const [path, content] of Object.entries(updates))
+      if (rel.sha256 && path in rel.sha256) rel.sha256[path] = await sha256hex(content);
+    rel.prepared_on = new Date().toISOString().replace(/\.\d+Z$/, "+00:00");
+    updates["RELEASE.json"] = JSON.stringify(rel, null, 2) + "\n";
+    // single commit via Git Trees API
+    const ref = await api("/repos/" + REPO + "/git/ref/heads/main");
+    const baseCommit = await api("/repos/" + REPO + "/git/commits/" + ref.object.sha);
+    const treeItems = [];
+    for (const [path, content] of Object.entries(updates)) {
+      const blob = await api("/repos/" + REPO + "/git/blobs", {
+        method: "POST", body: JSON.stringify({ content: b64encode(content), encoding: "base64" })
+      });
+      treeItems.push({ path, mode: "100644", type: "blob", sha: blob.sha });
+    }
+    const tree = await api("/repos/" + REPO + "/git/trees", {
+      method: "POST", body: JSON.stringify({ base_tree: baseCommit.tree.sha, tree: treeItems })
+    });
+    const commit = await api("/repos/" + REPO + "/git/commits", {
+      method: "POST",
+      body: JSON.stringify({ message: "Edit site content from admin page", tree: tree.sha, parents: [ref.object.sha] })
+    });
+    await api("/repos/" + REPO + "/git/refs/heads/main", {
+      method: "PATCH", body: JSON.stringify({ sha: commit.sha })
+    });
+    status("اتحفظ واتنشر. الموقع هيتحدث خلال دقيقة تقريبًا، اعمل تحديث للصفحة هناك.", "ok");
+    await load("ar"); await load("en"); render();
+  } catch (e) {
+    status("حصلت مشكلة: " + e.message, "err");
+    updateSave();
+  }
+}
+
+$("connect").addEventListener("click", async () => {
+  const t = $("token").value.trim();
+  if (t) localStorage.setItem("beltagy-site-token", t);
+  if (!token()) { status("الصق المفتاح الأول.", "err"); return; }
+  status("بيتصل وبيحمّل المحتوى…");
+  try {
+    await load("ar"); await load("en");
+    $("token-card").style.display = "none";
+    status("اتحمّل المحتوى. عدّل أي خانة ودوس حفظ ونشر.", "ok");
+    render();
+  } catch (e) { status("حصلت مشكلة: " + e.message, "err"); }
+});
+$("forget").addEventListener("click", () => {
+  localStorage.removeItem("beltagy-site-token"); $("token").value = "";
+  status("المفتاح اتمسح من المتصفح.", "ok");
+});
+$("tab-ar").addEventListener("click", () => { lang = "ar"; $("tab-ar").classList.add("on"); $("tab-en").classList.remove("on"); render(); });
+$("tab-en").addEventListener("click", () => { lang = "en"; $("tab-en").classList.add("on"); $("tab-ar").classList.remove("on"); render(); });
+$("save").addEventListener("click", save);
+if (token()) $("connect").click();
+</script>
+</body>
+</html>

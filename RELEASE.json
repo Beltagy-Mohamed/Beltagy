@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "prepared_on": "2026-12-24T16:59:30+00:00",
+  "prepared_on": "2026-12-24T21:44:04+00:00",
   "purpose": "Add Ridga as a featured project with its links to Arabic and English technical site.",
   "base_commit": "e20549e3e3cb55c4c64cfbe7489676b90c5c4b3d",
   "file_count_including_this_record": 91,
@@ -17,7 +17,8 @@
     "Merge formed-team identity into Ridga across about, journey chapter, projects intro and team card in Arabic and English.",
     "Reduce poetry footprint across hero, about, journey chapter, contact and social meta in Arabic and English at owner request; literary site link kept.",
     "Refocus skills section on Ridga: business systems/AI agents, research and brand-growth strategy being built, data/measurement background; remove scattered ML/CV/cloud skill claims, Arabic and English.",
-    "Update hero focus strip to Ridga-focused skills, removing Python/scikit-learn/Computer Vision cards, Arabic and English."
+    "Update hero focus strip to Ridga-focused skills, removing Python/scikit-learn/Computer Vision cards, Arabic and English.",
+    "Add /admin/ content editor page: owner edits Arabic/English site text in plain fields and publishes via GitHub API with his own token stored only in his browser."
   ],
   "previous_performance_verification": {
     "source_commit": "3e52347f5eb954b198d895376afbbffa4395a569",
@@ -48,6 +49,7 @@
     ".gitignore": "eb72c23cb8dd8329e1258c5e6d103ae5ee25f9a7e7c60a1662e5483d46ab634b",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "README.md": "aa9ee8b44794ce90c8a1d7c87c70aad757dcbd9a0672d5d1ab171b7978b733d5",
+    "admin/index.html": "feb8c33f88e8aaf78b4a2f8ae2fae504bcf4e91b92e9bbab86228a06fcf04310",
     "ar/index.html": "02dbae37f643de6ab0c42857d1cba6da2c38e98481ce482839fbd63196041501",
     "assets/apple-touch-icon.png": "fb3e813ef33f187d4c89e4d90b71a802fb0c8005637a03468d0aeb73bbcde8ac",
     "assets/brand/profile-square-800.jpg": "4c886d374603e0cda0b375bc99660a6580877c8f6adb59fff6d252c9183f0df5",
@@ -135,5 +137,6 @@
     "index.html": "753969ff847c3c5efb5366b1e3a4b6efe901f4b897fb2bc9843f312588abe5fc",
     "sitemap.xml": "54a75e51eac513a655e2a10a7ceef76afd5d0648eb3b51fb03252a3e0c14d765",
     "tests/test_site_integrity.py": "0e9c00905a818866d0f6c7d1a840de09e4afbb992217856d93779d01e2589a35"
-  }
+  },
+  "file_count": 92
 }
