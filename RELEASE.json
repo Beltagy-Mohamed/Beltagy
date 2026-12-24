@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "prepared_on": "2026-12-24T16:45:51+00:00",
+  "prepared_on": "2026-12-24T16:50:31+00:00",
   "purpose": "Add Ridga as a featured project with its links to Arabic and English technical site.",
   "base_commit": "e20549e3e3cb55c4c64cfbe7489676b90c5c4b3d",
   "file_count_including_this_record": 91,
@@ -15,7 +15,8 @@
     "Add featured Ridga project card with approved logo and Facebook/Instagram/TikTok/LinkedIn/WhatsApp/email links in Arabic /ar/ and English /, projects intro and contact copy updated, honest building-stage caveat, no client or result claims; journey chapters and #t3d-data unchanged.",
     "Remove B-Task card at owner request and rewrite current team-work card professionally in Arabic and English.",
     "Merge formed-team identity into Ridga across about, journey chapter, projects intro and team card in Arabic and English.",
-    "Reduce poetry footprint across hero, about, journey chapter, contact and social meta in Arabic and English at owner request; literary site link kept."
+    "Reduce poetry footprint across hero, about, journey chapter, contact and social meta in Arabic and English at owner request; literary site link kept.",
+    "Refocus skills section on Ridga: business systems/AI agents, research and brand-growth strategy being built, data/measurement background; remove scattered ML/CV/cloud skill claims, Arabic and English."
   ],
   "previous_performance_verification": {
     "source_commit": "3e52347f5eb954b198d895376afbbffa4395a569",
@@ -46,7 +47,7 @@
     ".gitignore": "eb72c23cb8dd8329e1258c5e6d103ae5ee25f9a7e7c60a1662e5483d46ab634b",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "README.md": "aa9ee8b44794ce90c8a1d7c87c70aad757dcbd9a0672d5d1ab171b7978b733d5",
-    "ar/index.html": "85ef0a3bd78d29c0ba714e5c8d48fc6896c55d9a64f7a9fb5308897fd7f6364b",
+    "ar/index.html": "7407578b13fd7e712fbd43319a35372445470545bd1f5c2999c824385ba4e99d",
     "assets/apple-touch-icon.png": "fb3e813ef33f187d4c89e4d90b71a802fb0c8005637a03468d0aeb73bbcde8ac",
     "assets/brand/profile-square-800.jpg": "4c886d374603e0cda0b375bc99660a6580877c8f6adb59fff6d252c9183f0df5",
     "assets/brand/provenance.json": "785afd21cc47f63e1407ea52c9c95e3ec6ebbc6c7e58dca1fabc6592c98ef819",
@@ -130,7 +131,7 @@
     "assets/vendor/three/three.core.min.js": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
     "assets/vendor/three/three.module.min.js": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
     "google805526435349dd6d.html": "c5d1e36a9785ff40b717f722b754bc414a094be3dabbe6c61f1c522590e1d6c7",
-    "index.html": "9709a13433ec478807d2fe6ee1c7a539aa5ed6dd45ca62285f21e51892ac2f40",
+    "index.html": "4683ba5d26b65ffde949890de3450777ae785441983763cdf5e0949912605ff9",
     "sitemap.xml": "54a75e51eac513a655e2a10a7ceef76afd5d0648eb3b51fb03252a3e0c14d765",
     "tests/test_site_integrity.py": "0e9c00905a818866d0f6c7d1a840de09e4afbb992217856d93779d01e2589a35"
   }
