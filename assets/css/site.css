@@ -216,6 +216,12 @@ summary { min-block-size: var(--target); padding-block: var(--space-3); cursor: 
 .current-work-card { min-inline-size:0; padding:var(--space-8); border:0; border-radius:var(--radius-lg); background:var(--color-surface); }
 .current-work-card h3 { margin-block-end:var(--space-5); }
 .current-work-card > p:not(.eyebrow) { color:var(--color-muted); margin-block-end:var(--space-5); }
+.ridga-card { grid-column:1 / -1; display:flex; gap:var(--space-8); align-items:flex-start; }
+.ridga-logo { inline-size:7.5rem; block-size:7.5rem; border-radius:var(--radius-md); flex:none; }
+.ridga-card > div > p:not(.eyebrow) { color:var(--color-muted); margin-block-end:var(--space-5); }
+
+.ridga-links { display:flex; flex-wrap:wrap; gap:var(--space-3) var(--space-6); margin-block-end:0; }
+@media (max-width:40rem) { .ridga-card { flex-direction:column; gap:var(--space-5); } }
 .foundation-heading { padding-block-start:var(--space-8); margin-block-end:var(--space-6); border-block-start:var(--border) solid var(--color-border); }
 .foundation-heading .eyebrow { margin-block-end:var(--space-3); }
 .foundation-heading p:last-child { color:var(--color-muted); margin-block-start:var(--space-3); font-size:var(--text-sm); max-inline-size:var(--measure); }
