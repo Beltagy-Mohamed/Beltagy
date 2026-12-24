@@ -216,6 +216,7 @@ summary { min-block-size: var(--target); padding-block: var(--space-3); cursor: 
 .current-work-card { min-inline-size:0; padding:var(--space-8); border:0; border-radius:var(--radius-lg); background:var(--color-surface); }
 .current-work-card h3 { margin-block-end:var(--space-5); }
 .current-work-card > p:not(.eyebrow) { color:var(--color-muted); margin-block-end:var(--space-5); }
+.wide-card { grid-column:1 / -1; }
 .ridga-card { grid-column:1 / -1; display:flex; gap:var(--space-8); align-items:flex-start; }
 .ridga-logo { inline-size:7.5rem; block-size:7.5rem; border-radius:var(--radius-md); flex:none; }
 .ridga-card > div > p:not(.eyebrow) { color:var(--color-muted); margin-block-end:var(--space-5); }
